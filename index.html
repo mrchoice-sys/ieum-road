@@ -25,7 +25,7 @@ header button{min-height:44px;font-size:14px}
 .p{background:var(--navy);color:var(--on);border-color:var(--navy)}.go{background:var(--sign);color:#fff;border-color:var(--sign);min-height:60px;font-size:19px}
 .full{width:100%}
 .card{background:var(--card);border-radius:14px;padding:14px 16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-.top{display:flex;gap:14px;align-items:center}.top>div:nth-child(2){flex:1;min-width:0}.top button{min-height:44px;font-size:14px;flex:none}
+.top{display:flex;gap:14px;align-items:center}.top>div:nth-child(2){flex:1;min-width:0}.top>.ic{flex:1;min-width:0}.top button{min-height:44px;font-size:14px;flex:none}
 .sign{flex:none;width:84px;border-radius:8px;overflow:hidden;border:2px solid var(--sign);text-align:center;font-weight:800;line-height:1.15}
 .sign b{display:block;background:var(--sign);color:#fff;font-size:32px;padding:7px 0}.sign i{display:block;background:#fff;color:#1b2a4a;font-style:normal;font-size:24px;padding:3px 0}
 .where{font-size:21px;font-weight:800;line-height:1.3}.where small{display:block;font-size:15px;font-weight:500;color:var(--sub)}
@@ -45,7 +45,7 @@ footer{font-size:13px;color:var(--sub)}a{color:inherit}
 #big.old{opacity:.45}
 .grow{flex:1}.tag{background:#7a4b00;color:#fff;border-radius:8px;padding:6px 12px;font-weight:700;text-align:center}
 </style></head><body><main>
-<header><h1>고속도로 이음<small>v0.7 강원</small></h1><button id="theme" type="button">밝게/어둡게</button></header>
+<header><h1>고속도로 이음<small>v0.7.1 강원</small></h1><button id="theme" type="button">밝게/어둡게</button></header>
 <p class="warn" id="kko" hidden>대화방 안에서는 위치가 막힐 수 있습니다. <a id="ext" href="#">기본 브라우저로 열기</a></p>
 
 <div id="find" style="display:grid;gap:12px;grid-template-columns:minmax(0,1fr)">
@@ -116,7 +116,9 @@ function access(r,k,d){const u=upstream(r,k,d),i=u.filter(isIC),n=downstream(r,k
 const D=(n,k)=>Math.abs(n[1]-k);
 function struct(r,k,d){return r.st.filter(s=>(!d||s[3]==d)&&k>=s[1]-.05&&k<=s[2]+.05).filter((s,i,a)=>a.findIndex(x=>x[0]==s[0]&&x[4]==s[4])==i)
   .map(s=>{const w=k>=s[1]&&k<=s[2],nm=['터널','교량'].includes(s[0])?'이름 미상 '+s[0]:s[0];return{t:s[4],s:nm+(w?(s[4]?' 안':' 위'):' 부근')+' (추정)',x:w&&d&&s[4]?`입구에서 약 ${Math.round(Math.abs(k-(d>0?s[1]:s[2]))*20)*50}m`:''}})}
-const kk={map:a=>`https://map.kakao.com/link/map/${a[0]},${a[1]}`,rv:a=>`https://map.kakao.com/link/roadview/${a[0]},${a[1]}`,find:n=>`https://map.kakao.com/link/search/${encodeURIComponent(n)}`};
+const xy=a=>a.map(v=>v.toFixed(5));
+// 이름을 함께 보내야 카카오맵에 핀과 말풍선이 나온다. 이름 안에는 쉼표를 쓰지 않는다
+const kk={map:(r,t,d,q)=>{const a=xy(pt(r,t)),n=`${q?'[미확정] ':''}${r.name} ${f1(t)}k ${dn(r,d)} (${a.join(' ')})`;return'https://map.kakao.com/link/map/'+encodeURIComponent(n).replace(/[()]/g,c=>'%'+c.charCodeAt(0).toString(16))+','+a.join(',')},rv:a=>`https://map.kakao.com/link/roadview/${a[0]},${a[1]}`,find:n=>`https://map.kakao.com/link/search/${encodeURIComponent(n)}`};
 const web=/^https?:$/.test(location.protocol);
 const link=()=>location.href.split('#')[0]+`#go=${sel.n}_${f1(t)}_${dir>0?'up':dir<0?'dn':'na'}${held()?'_q':''}`;
 const held=()=>role=='caller'||role=='opp'||role=='link';
@@ -144,7 +146,7 @@ function show(){
 function text(){const r=sel,k=t/10,a=access(r,k,dir||1),s=struct(r,k,dir),b=near(r,t);
   return[`${held()?'[위치 미확정] ':'[고속도로 위치] '}${r.name} ${dn(r,dir)} ${f1(t)}km / ${area(r,t)}${b.length?` (${b.join('·')} 부근)`:''}`,
    dir?(a.in?`진입 IC: ${a.in[0]} (현장까지 ${km(D(a.in,k))})${a.next?` / 지나치면 ${a.next[0]}`:''}`:a.jc?`진입: ${a.jc[0]}에서 연결`:''):'진입 IC: 방향 확인 후 결정',
-   s.map(x=>x.s).join(', '),web?`출동 안내 ${link()}`:`지도 ${kk.map(pt(r,t))}`].filter(Boolean).join('\n')}
+   s.map(x=>x.s).join(', '),web?`출동 안내 ${link()}`:`지도 ${kk.map(r,t,dir,held())}`].filter(Boolean).join('\n')}
 const KQ={차량화재:['차량 종류와 연료(전기차·화물차)','차 안에 사람이 있는지','옆 차량이나 산으로 번지는지'],교통사고:['사고 차량 수와 부상자','차에 갇힌 사람이 있는지','막힌 차로와 뒤따르는 차량'],터널:['터널 이름과 진행 방향','입구 쪽인지 안쪽인지','연기와 고립된 사람'],위험물:['안전한 곳에서 보이는 표지나 물질명','새는지, 불이 났는지','바람 방향과 주변 사람'],'산림 인접 화재':['도로 어느 쪽인지','연기가 도로를 덮는지','불이 번지는 방향'],'교량 추락':['다리 위인지 아래인지','떨어진 곳의 지형','접근할 수 있는 길']};
 function out(){
   const ok=sel&&dir!=null&&t!=null;$('find').hidden=ok;$('find').style.display=ok?'none':'grid';$('out').hidden=!ok;$('out').style.display=ok?'grid':'none';if(!ok)return;
@@ -160,7 +162,7 @@ function out(){
   ${held()?`<div class="warn"><b>사고 위치가 아직 확정되지 않았습니다.</b> ${role=='link'?'보낸 쪽에서 위치를 확정하지 않은 링크입니다. 추가 정보를 확인하세요.':role=='caller'?'신고자가 사고를 지나온 거리와 지나온 시설을 물어 이정을 다시 정하세요.':'신고자의 반대 방향을 골랐는지 확인하세요. 건너편에서 본 이정이라 조금 다를 수 있습니다.'}</div>`:''}
   ${s.map(x=>`<div class="warn"><b>${x.s}</b>${x.x?' · '+x.x:''}</div>`).join('')}${b.length?`<div class="warn">${b.join('·')}에서 1km 안쪽입니다. 관할을 확인하세요.</div>`:''}
   ${ic}<button type="button" class="go full" id="go">출동 시작</button></section>
-  <section class="card"><pre id="txt"></pre><div class="two"><button type="button" class="p" id="cp">전파문 복사</button><button type="button" id="sh">${navigator.share?'공유':'링크만 복사'}</button><a class="btn" target="_blank" rel="noopener" href="${kk.map(pt(r,t))}">카카오맵</a><a class="btn" target="_blank" rel="noopener" href="${kk.rv(pt(r,t))}">로드뷰</a></div>${web?'':'<p class="msg" style="margin:0">출동 링크는 웹에 올린 뒤에 만들어집니다.</p>'}</section>
+  <section class="card"><div class="top"><div class="ic"><small>경위도 (위도, 경도)</small><b style="font-size:19px;user-select:all">${xy(pt(r,t)).join(', ')}</b></div><button type="button" id="cxy">복사</button></div><pre id="txt"></pre><div class="two"><button type="button" class="p" id="cp">전파문 복사</button><button type="button" id="sh">${navigator.share?'공유':'링크만 복사'}</button><a class="btn" target="_blank" rel="noopener" href="${kk.map(r,t,dir,held())}">카카오맵</a><a class="btn" target="_blank" rel="noopener" href="${kk.rv(pt(r,t))}">로드뷰</a></div>${web?'':'<p class="msg" style="margin:0">출동 링크는 웹에 올린 뒤에 만들어집니다.</p>'}</section>
   <details id="ck"${role&&role!='link'||seen?' open':''}><summary>신고 내용으로 위치 확인</summary><div>
   <label>이 이정은 어디의 숫자입니까?<select id="role"><option value="">확인 안 함</option><option value="scene">사고 지점의 표지</option><option value="caller">신고자가 지금 있는 곳</option><option value="opp">반대편에서 목격한 곳</option></select></label>
   <label>사고 차량이 마지막으로 지나온 시설<select id="seen"><option value="">모름</option>${F.map((x,i)=>`<option value="${i}">${x[0]}${x[2]?' '+dn(r,x[2]):''} ${x[1].toFixed(1)}</option>`).join('')}</select></label><p id="sv" role="status"></p></div></details>
@@ -173,7 +175,7 @@ function out(){
     else{const w=Math.sign(dd);if(!dir)m=`지나온 시설로 보면 ${dn(r,w)}입니다.`,sug=w;else if(w!=dir)m=`지나온 시설과 방향이 맞지 않습니다. ${x[0]}를 지나 ${f1(t)}에 왔다면 ${dn(r,w)}입니다.`,sug=w;else m=`방향과 맞습니다 (${x[0]} → ${f1(t)}).`,bad=0}
     v.textContent=m;v.className=bad?'warn':'msg';if(sug)v.after(mk(dn(r,sug)+'으로 바꾸기','full',()=>{dir=sug;out()}))}
   const K=()=>$('kq').innerHTML=KQ[$('kind').value].map(x=>`<li>${x}</li>`).join('');$('kind').onchange=K;K();
-  $('cp').onclick=e=>copy(text(),e.target);$('sh').onclick=async e=>{if(navigator.share){try{await navigator.share({text:text()})}catch(x){}}else copy(web?link():kk.map(pt(r,t)),e.target)};
+  $('cp').onclick=e=>copy(text(),e.target);$('cxy').onclick=e=>copy(xy(pt(r,t)).join(','),e.target);$('sh').onclick=async e=>{if(navigator.share){try{await navigator.share({text:text()})}catch(x){}}else copy(web?link():kk.map(r,t,dir,held()),e.target)};
   $('go').onclick=()=>start()}
 async function copy(s,b){let ok=false;try{await navigator.clipboard.writeText(s);ok=true}catch(e){const x=document.createElement('textarea');x.value=s;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();try{ok=document.execCommand('copy')}catch(e){}x.remove()}
   const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=ok?'복사했습니다':'복사가 막혔습니다';setTimeout(()=>b.textContent=o,1800)}
@@ -235,7 +237,7 @@ function paint(){
   if(['ok','wrong','still'].includes(j.s))G.lastBig=big;$('big').innerHTML=big;$('big').className=j.s=='lost'||j.s=='weak'?'old':'';
   $('dr').innerHTML=rows.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('');$('mark').disabled=!(G.on&&G.cur!=null&&j.s!='lost');G.state=j.s}
 async function wake(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
-function open_(){$('dt').innerHTML=`${G.r.name} ${dn(G.r,G.d)} ${G.k.toFixed(1)}<small>${area(G.r,Math.round(G.k*10))}</small>`;$('hold').hidden=!G.q;$('dm').href=kk.map(pt(G.r,Math.round(G.k*10)));$('ask').hidden=true;$('drive').hidden=false;document.body.style.overflow='hidden';sbtn();$('dx').focus();wake();paint();timer=setInterval(paint,1000)}
+function open_(){$('dt').innerHTML=`${G.r.name} ${dn(G.r,G.d)} ${G.k.toFixed(1)}<small>${area(G.r,Math.round(G.k*10))}</small>`;$('hold').hidden=!G.q;$('dm').href=kk.map(G.r,Math.round(G.k*10),G.d,G.q);$('ask').hidden=true;$('drive').hidden=false;document.body.style.overflow='hidden';sbtn();$('dx').focus();wake();paint();timer=setInterval(paint,1000)}
 function start(){stop();G=fresh();$('simtag').hidden=true;$('tb').hidden=false;
   if(!navigator.geolocation||!isSecureContext)G.err='현재 위치를 쓸 수 없습니다<small>https 주소로 연 앱에서만 됩니다. 모의 주행으로 화면을 볼 수 있습니다.</small>';
   else watch=navigator.geolocation.watchPosition(p=>{if(!G)return;G.err=null;feed(G,p.coords.latitude,p.coords.longitude,p.coords.accuracy,Date.now());paint()},e=>{if(!G)return;if(e.code==1){G.err='위치 사용이 꺼져 있습니다<small>브라우저 설정에서 이 사이트의 위치를 허용한 뒤 다시 여세요.</small>';paint()}},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
@@ -257,7 +259,7 @@ function drawT(){$('chk').innerHTML=CK.map((x,i)=>`<label style="display:flex;ga
 $('chk').onchange=e=>{ch[e.target.dataset.i]=e.target.checked;store.set('ch',ch)};
 let mk7=null;$('mark').onclick=()=>{if(!G||G.cur==null)return;const s=Math.round(G.cur*5)/5;mk7={r:G.on.name,a:+G.cur.toFixed(2),s:+s.toFixed(1),acc:Math.round(G.acc)};$('askt').textContent=`방금 지난 표지 숫자가 ${mk7.s.toFixed(1)}입니까?`;$('ask').hidden=false;$('ask').scrollIntoView({block:'end'})};
 const ans=ok=>{log.push({...mk7,ok});store.set('log',log);$('ask').hidden=true;drawT()};$('ay').onclick=()=>ans(true);$('an').onclick=()=>ans(false);
-$('lcp').onclick=e=>copy('고속도로 이음 v0.7 시험 주행\n'+CK.map((x,i)=>`${ch[i]?'[O]':'[ ]'} ${x}`).join('\n')+'\n\n표지 대조\n'+(log.map(x=>`${x.r} 앱 ${x.a.toFixed(2)} / 표지 ${x.s.toFixed(1)} ${x.ok?'맞음':'다름'} (차이 ${Math.round((x.a-x.s)*1000)}m, GPS 오차 ${x.acc}m)`).join('\n')||'기록 없음'),e.target);
+$('lcp').onclick=e=>copy('고속도로 이음 v0.7.1 시험 주행\n'+CK.map((x,i)=>`${ch[i]?'[O]':'[ ]'} ${x}`).join('\n')+'\n\n표지 대조\n'+(log.map(x=>`${x.r} 앱 ${x.a.toFixed(2)} / 표지 ${x.s.toFixed(1)} ${x.ok?'맞음':'다름'} (차이 ${Math.round((x.a-x.s)*1000)}m, GPS 오차 ${x.acc}m)`).join('\n')||'기록 없음'),e.target);
 $('lcl').onclick=()=>{if(confirm('점검표와 표지 기록을 모두 지울까요?')){log=[];ch={};store.set('log',log);store.set('ch',ch);drawT()}};
 $('sim1').onclick=()=>simulate(false);$('sim2').onclick=()=>simulate(true);
 /* ---- 시작 ---- */
