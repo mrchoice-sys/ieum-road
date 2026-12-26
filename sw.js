@@ -1,5 +1,5 @@
-// 고속도로 이음 v0.9 - 인터넷이 없거나 느리면 저장본으로 엽니다
-const C='hw-ieum-v0.9',A=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+// 고속도로 이음 v0.9.1 - 인터넷이 없거나 느리면 저장본으로 엽니다
+const C='hw-ieum-v0.9.1',A=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('hw-ieum-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
