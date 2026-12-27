@@ -95,8 +95,35 @@ header{--brand:#896600;--brand-bg:#f9efd1}
 :root[data-t=dark] header{--brand:#F4C653;--brand-bg:#3b3221}
 header .lg{background:var(--brand-bg);color:var(--brand)}
 header h1 em{color:var(--brand)}
+/* 노선 후보와 최종 결과에만 적용 */
+#cands .cand.rt{position:relative;min-height:62px;grid-template-columns:150px minmax(0,1fr);gap:10px;border-width:2px;padding:8px 37px 8px 11px}
+.cand.rt .road{font-size:20px;gap:7px;justify-self:start}
+.cand.rt>span{font-size:16px;overflow-wrap:anywhere}
+#cands .cand.rt.on{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 9%,var(--card))}
+.cand.rt .routeCheck{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:21px;height:21px;border-radius:50%;color:var(--card);background:var(--rc);display:grid;place-items:center}
+.cand.rt .routeCheck svg{width:15px;height:15px}
+.card .top .where,.where .road{font-size:22px}
+.where .road i{font-size:17px}
+@media(max-width:410px){
+.card .top{gap:8px}.card .top .sign{width:72px}.card .top #chg{padding-inline:8px}
+.card .top .where,.where .road{font-size:20px}
+#cands .cand.rt{padding-inline:8px 31px;gap:6px;grid-template-columns:146px minmax(0,1fr)}
+.cand.rt .routeCheck{right:6px}
+}
+@media(max-width:389px){
+.cand.rt .road{font-size:19px}
+#cands .cand.rt{grid-template-columns:137px minmax(0,1fr)}
+.card .top .where,.where .road{font-size:19px}
+}
+@media(max-width:369px){
+.card .top{flex-wrap:wrap}.card .top #chg{width:100%}
+}
+@media(max-width:359px){
+#cands .cand.rt{grid-template-columns:minmax(0,1fr);gap:2px;padding-block:7px}
+.cand.rt>span,.cand.rt .k{padding-left:41px}
+}
 </style></head><body><main>
-<header><div class="bd"><span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4 4 20M15.5 4 20 20M12 4.5v2.5M12 11v2.5M12 17.5V20"/></svg></span><h1><small>강원 · v0.9.15</small>고속도로<i aria-hidden="true"></i><em>이음</em></h1></div><div class="hr"><button id="hop" type="button" aria-haspopup="dialog">도움말</button><button id="theme" type="button"></button></div></header>
+<header><div class="bd"><span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4 4 20M15.5 4 20 20M12 4.5v2.5M12 11v2.5M12 17.5V20"/></svg></span><h1><small>강원 · v0.9.16</small>고속도로<i aria-hidden="true"></i><em>이음</em></h1></div><div class="hr"><button id="hop" type="button" aria-haspopup="dialog">도움말</button><button id="theme" type="button"></button></div></header>
 <p class="warn" id="kko" hidden>대화방 안에서는 위치가 막힐 수 있습니다. <a id="ext" href="#">기본 브라우저로 열기</a></p>
 
 <div id="find" style="display:grid;gap:12px;grid-template-columns:minmax(0,1fr)">
@@ -417,7 +444,16 @@ function verdict(){
   s.hidden=false;s.className='vd '+k;s.innerHTML=`<b>${h}</b>`+L.map(x=>`<span>${x}</span>`).join('')+`<span style="color:var(--sub);font-size:14px">받은 좌표 ${X.la.toFixed(5)}, ${X.lo.toFixed(5)}${X.ad?'<br>'+esc(X.ad):''}</span>`;
   $('gen').hidden=false;$('gen').textContent=c.length?'고속도로가 아님 · 받은 좌표로 내비':'받은 좌표로 내비';$('gen').href='https://map.kakao.com/link/to/'+encodeURIComponent('받은 좌표')+`,${X.la.toFixed(6)},${X.lo.toFixed(6)}`}
 function cand(c){$('s1').hidden=!c.length;$('gw').hidden=true;$('s2').hidden=true;$('cands').replaceChildren(...c.map(([a,b,f,on])=>mk(a+`<span>${b}</span>`,'cand'+(/^(<b>)?<strong/.test(a)?' rt':'')+(on?' on':''),f)));out()}
-function mk(h,c,f){const b=document.createElement('button');b.type='button';b.className=c;b.innerHTML=h;b.onclick=f;return b}
+function mk(h,c,f){const b=document.createElement('button');b.type='button';b.className=c;b.innerHTML=h;
+if(b.classList.contains('rt')){
+ const road=b.querySelector('.road'),active=b.classList.contains('on');
+ if(road){
+  b.style.setProperty('--rc',road.style.getPropertyValue('--rc'));
+  b.setAttribute('aria-pressed',String(active));
+  if(active)b.insertAdjacentHTML('beforeend','<i class="routeCheck" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l3 3 7-7"/></svg></i>');
+ }
+}
+b.onclick=f;return b}
 function show(){
   if(co){verdict();$('h1').textContent=co.c.length>1?'어느 노선입니까?':'고속도로 위치';cand(co.c.map(x=>[`<b>${bg(x.r)}<b class="k">${f1(x.t)}</b></b>`,`${area(x.r,x.t)}<br>중심선에서 ${mt(x.d)}`,()=>{sel=x.r;t=x.t;dir=null;role=x.d>NEAR||co.n<4?'near':'';show();$('s2').scrollIntoView({block:'nearest'})},x.r==sel]));dirs();return out()}
   $('h1').textContent='어느 노선입니까?';const l=t==null?[]:R.filter(r=>inG(r,t));
@@ -553,7 +589,7 @@ function drawT(){$('chk').innerHTML=CK.map((x,i)=>`<label style="display:flex;ga
 $('chk').onchange=e=>{ch[e.target.dataset.i]=e.target.checked;store.set('ch',ch)};
 let mk7=null;$('mark').onclick=()=>{if(!G||G.cur==null)return;const s=Math.round(G.cur*5)/5;mk7={r:G.on.name,a:+G.cur.toFixed(2),s:+s.toFixed(1),acc:Math.round(G.acc)};$('askt').textContent=`방금 지난 표지 숫자가 ${mk7.s.toFixed(1)}입니까?`;$('ask').hidden=false;$('ask').scrollIntoView({block:'end'})};
 const ans=ok=>{log.push({...mk7,ok});store.set('log',log);$('ask').hidden=true;drawT()};$('ay').onclick=()=>ans(true);$('an').onclick=()=>ans(false);
-$('lcp').onclick=e=>copy('고속도로 이음 v0.9.15 시험 주행\n'+CK.map((x,i)=>`${ch[i]?'[O]':'[ ]'} ${x}`).join('\n')+'\n\n표지 대조\n'+(log.map(x=>`${x.r} 앱 ${x.a.toFixed(2)} / 표지 ${x.s.toFixed(1)} ${x.ok?'맞음':'다름'} (차이 ${Math.round((x.a-x.s)*1000)}m, GPS 오차 ${x.acc}m)`).join('\n')||'기록 없음'),e.target);
+$('lcp').onclick=e=>copy('고속도로 이음 v0.9.16 시험 주행\n'+CK.map((x,i)=>`${ch[i]?'[O]':'[ ]'} ${x}`).join('\n')+'\n\n표지 대조\n'+(log.map(x=>`${x.r} 앱 ${x.a.toFixed(2)} / 표지 ${x.s.toFixed(1)} ${x.ok?'맞음':'다름'} (차이 ${Math.round((x.a-x.s)*1000)}m, GPS 오차 ${x.acc}m)`).join('\n')||'기록 없음'),e.target);
 $('lcl').onclick=()=>{if(confirm('점검표와 표지 기록을 모두 지울까요?')){log=[];ch={};store.set('log',log);store.set('ch',ch);drawT()}};
 $('sim1').onclick=()=>simulate(false);$('sim2').onclick=()=>simulate(true);
 /* ---- 도움말 ---- */
