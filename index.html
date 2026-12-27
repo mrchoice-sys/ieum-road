@@ -122,8 +122,15 @@ header h1 em{color:var(--brand)}
 #cands .cand.rt{grid-template-columns:minmax(0,1fr);gap:2px;padding-block:7px}
 .cand.rt>span,.cand.rt .k{padding-left:41px}
 }
+mark.appView{display:inline-block;white-space:nowrap;word-break:keep-all;background:#fff0a8;color:#513800;font-weight:800;padding:0 .32em;line-height:1.5;border-radius:4px}
+:root[data-t=dark] mark.appView{background:#f4c653;color:#172033}
+.cc .appTip{margin:0;font-size:15px;line-height:1.65;color:var(--ink)}
+.hb .camGuide{margin:10px 0;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.camGuide ol li{padding:2px 0}
+.camGuide li::marker{font-weight:800}
+.hb .camGuide p{color:var(--sub);font-size:14px;margin:4px 0 0}
 </style></head><body><main>
-<header><div class="bd"><span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4 4 20M15.5 4 20 20M12 4.5v2.5M12 11v2.5M12 17.5V20"/></svg></span><h1><small>강원 · v0.9.16</small>고속도로<i aria-hidden="true"></i><em>이음</em></h1></div><div class="hr"><button id="hop" type="button" aria-haspopup="dialog">도움말</button><button id="theme" type="button"></button></div></header>
+<header><div class="bd"><span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4 4 20M15.5 4 20 20M12 4.5v2.5M12 11v2.5M12 17.5V20"/></svg></span><h1><small>강원 · v0.9.17</small>고속도로<i aria-hidden="true"></i><em>이음</em></h1></div><div class="hr"><button id="hop" type="button" aria-haspopup="dialog">도움말</button><button id="theme" type="button"></button></div></header>
 <p class="warn" id="kko" hidden>대화방 안에서는 위치가 막힐 수 있습니다. <a id="ext" href="#">기본 브라우저로 열기</a></p>
 
 <div id="find" style="display:grid;gap:12px;grid-template-columns:minmax(0,1fr)">
@@ -172,7 +179,8 @@ header h1 em{color:var(--brand)}
 <details><summary>3. 굽은 정도와 경사</summary><div class="hb" style="display:block"><div id="gd"></div></div></details>
 <details><summary>4. 부서 위치용 로드뷰</summary><div class="hb" style="display:block"><ul><li><b>200m 전 · 100m 전 · 재난지점</b>은 선택한 방향 기준입니다. 재난지점은 상단 현장 로드뷰와 같습니다. 500m 전은 아래 링크에서 확인하세요. 자료 범위 밖의 지점은 표시되지 않습니다. 갓길 폭, 굽은 길, 터널 출구를 미리 보세요.</li><li>찍은 날짜가 화면에 나옵니다. 지금의 공사나 통제 상황과 다를 수 있습니다.</li><li>반대편 차로가 보이면 화면의 화살표로 옮기세요.</li></ul></div></details>
 <details><summary>5. 상황지도와 앞뒤 IC</summary><div class="hb" style="display:block"><ul><li><b>지나온 IC → 현장 → 다음 IC</b> : 달리는 방향 순서입니다. 다음 IC가 가깝다고 그곳에서 같은 방향으로 들어가면 현장에서 멀어집니다.</li><li><b>출동 경로</b> : 고른 방법의 길입니다. 회색 점선은 회차하러 가는 길, 초록 실선은 현장으로 가는 길입니다.</li><li><b>현장 부근</b> : 현장 앞뒤 2km의 터널, 휴게소, IC, 회차 지점입니다.</li><li><b>내 위치 표시</b> : 파란 점입니다. 신호가 끊기면 회색으로 바뀝니다.</li><li>인터넷 없이도 나오는 약도입니다.</li></ul></div></details>
-<details><summary>6. 가까운 CCTV</summary><div class="hb" style="display:block"><ul><li>현장 앞뒤의 가까운 CCTV를 최대 4대까지, 가까운 순서로 보여줍니다.</li><li><b>쓰는 법</b> : CCTV 이름을 누르면 카카오맵이 그 자리에서 열립니다. <b>앱으로 보기</b>가 나오면 누르세요. 지도에서 <b>카메라 그림</b>을 누르고, 이름이 뜨면 한 번 더 누르면 영상이 나옵니다.</li><li><b>카메라 그림이 없으면</b> 오른쪽 위의 겹친 종이 모양 버튼을 누르고 <b>CCTV</b>를 켜세요.</li><li><b>영상은 실제보다 30초~1분 늦을 수 있습니다.</b></li><li><b>로드플러스로 찾기</b>는 카카오맵에서 영상이 안 나올 때 쓰세요. 지도 위 검색창이 아니라 왼쪽 메뉴의 <b>CCTV검색</b>에 넣어야 나옵니다.</li><li>이정은 좌표로 계산한 값이라 수백 m 다를 수 있습니다. 카메라가 현장 반대쪽을 보고 있을 수도 있습니다.</li></ul></div></details>
+<details><summary>6. 가까운 CCTV</summary><div class="hb" style="display:block"><p>현장 앞뒤의 CCTV를 가까운 순서로 최대 4대까지 보여줍니다.</p>
+<div class="camGuide"><b>모바일에서 CCTV 영상 보는 방법</b><ol><li>이음에서 <b>CCTV 이름</b>을 누르세요.</li><li>카카오맵에서 <mark class="appView">앱으로 보기</mark>를 선택하세요.</li><li>지도에서 <b>카메라 그림</b>을 누르세요.</li><li>CCTV 이름이 뜨면 한 번 더 눌러 영상을 확인하세요.</li></ol><p>앱이 바로 열리거나 PC를 사용하면 2단계를 건너뛰세요.</p></div><ul><li><b>카메라 그림이 없으면</b> 오른쪽 위의 겹친 종이 모양 버튼을 누르고 <b>CCTV</b>를 켜세요.</li><li><b>영상은 실제보다 30초~1분 늦을 수 있습니다.</b></li><li><b>로드플러스로 찾기</b>는 카카오맵에서 영상이 안 나올 때 쓰세요. 지도 위 검색창이 아니라 왼쪽 메뉴의 <b>CCTV검색</b>에 넣어야 나옵니다.</li><li>이정은 좌표로 계산한 값이라 수백 m 다를 수 있습니다. 카메라가 현장 반대쪽을 보고 있을 수도 있습니다.</li></ul></div></details>
 <details><summary>7. 안 될 때</summary><div class="hb" style="display:block"><ul><li><b>위치가 안 잡힘</b> : 휴대폰의 위치를 켜고, 브라우저에서 이 앱의 위치를 허용하세요. 단독형 파일은 위치가 막힐 수 있으니 웹앱으로 여세요.</li><li><b>내 위치가 멈춤</b> : 터널에서는 정상입니다. 나오면 다시 잡힙니다. 화면이 꺼지거나 다른 앱으로 넘어가도 멈춥니다.</li><li><b>인터넷이 끊김</b> : 이정 검색, 진입 방법, 상황지도는 됩니다. 카카오맵, 로드뷰, CCTV는 인터넷이 있어야 합니다.</li></ul></div></details>
 </div></div></dialog>
 
@@ -381,7 +389,7 @@ const ccb=(c,l,m,z='')=>`<a class="btn ccb" target="_blank" rel="noopener" href=
 function ccs(r,k,d){const v=d||1,L=r.cc.filter(c=>!c[2]||!d||c[2]==d),D=c=>Math.abs(c[0]-k),q=f=>L.filter(f).sort((a,b)=>D(a)-D(b)).slice(0,2).filter((c,i)=>D(c)<=(i?5:10));
   return[...q(c=>(k-c[0])*v>=0),...q(c=>(k-c[0])*v<0)].sort((a,b)=>D(a)-D(b))}
 function cctv(r,k,d){const L=ccs(r,k,d);if(!L.length)return'';
-  return`<div class="cc"><b>가까운 CCTV</b><div class="two">${L.map(c=>{const x=Math.abs(c[0]-k),b=(k-c[0])*(d||1)>=0;return ccb(c,x<=.5?'현장 부근':d?`현장 ${b?'전':'지나'} ${km(x)}`:`현장에서 ${km(x)}`,`약 ${c[0].toFixed(1)}k`)}).join('')}</div><p class="msg" style="margin:0">지도에서 <b>카메라 그림</b>을 누르면 영상이 나옵니다. 그림이 없으면 겹친 종이 모양 버튼에서 <b>CCTV</b>를 켜세요.</p>
+  return`<div class="cc"><b>가까운 CCTV</b><div class="two">${L.map(c=>{const x=Math.abs(c[0]-k),b=(k-c[0])*(d||1)>=0;return ccb(c,x<=.5?'현장 부근':d?`현장 ${b?'전':'지나'} ${km(x)}`:`현장에서 ${km(x)}`,`약 ${c[0].toFixed(1)}k`)}).join('')}</div>${PH?'<p class="appTip">카카오맵에서 <mark class="appView">앱으로 보기</mark>가 나오면 누르세요.</p>':''}<p class="msg" style="margin:0">지도에서 <b>카메라 그림</b>을 누른 뒤, CCTV 이름이 뜨면 선택하세요. 그림이 없으면 겹친 종이 모양 버튼에서 <b>CCTV</b>를 켜세요.</p>
 <details class="rp"><summary>로드플러스로 찾기</summary><ol><li>아래 이름을 누르면 복사되고 로드플러스가 열립니다.</li><li>${PH?'왼쪽 가장자리의 <b>&gt;</b> 를 눌러 메뉴를 펼치고 ':'왼쪽 메뉴에서 '}<b>CCTV검색</b>을 누릅니다.</li><li>붙여 넣고 현장 방향을 고릅니다.</li></ol><div class="two">${[...new Set(L.map(c=>cct(c[1])))].map(n=>`<a class="btn rpl" target="_blank" rel="noopener" data-c="${esc(n)}" href="https://www.roadplus.co.kr/main">${esc(n)}</a>`).join('')}</div></details></div>`}
 $('out').addEventListener('click',e=>{const a=e.target.closest('.rpl');if(!a)return; // 새 창이 뜨기 전에 복사를 끝낸다
   const x=document.createElement('textarea');x.value=a.dataset.c;x.readOnly=true;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}x.remove();if(!ok&&navigator.clipboard)navigator.clipboard.writeText(a.dataset.c).catch(()=>{})});
@@ -589,7 +597,7 @@ function drawT(){$('chk').innerHTML=CK.map((x,i)=>`<label style="display:flex;ga
 $('chk').onchange=e=>{ch[e.target.dataset.i]=e.target.checked;store.set('ch',ch)};
 let mk7=null;$('mark').onclick=()=>{if(!G||G.cur==null)return;const s=Math.round(G.cur*5)/5;mk7={r:G.on.name,a:+G.cur.toFixed(2),s:+s.toFixed(1),acc:Math.round(G.acc)};$('askt').textContent=`방금 지난 표지 숫자가 ${mk7.s.toFixed(1)}입니까?`;$('ask').hidden=false;$('ask').scrollIntoView({block:'end'})};
 const ans=ok=>{log.push({...mk7,ok});store.set('log',log);$('ask').hidden=true;drawT()};$('ay').onclick=()=>ans(true);$('an').onclick=()=>ans(false);
-$('lcp').onclick=e=>copy('고속도로 이음 v0.9.16 시험 주행\n'+CK.map((x,i)=>`${ch[i]?'[O]':'[ ]'} ${x}`).join('\n')+'\n\n표지 대조\n'+(log.map(x=>`${x.r} 앱 ${x.a.toFixed(2)} / 표지 ${x.s.toFixed(1)} ${x.ok?'맞음':'다름'} (차이 ${Math.round((x.a-x.s)*1000)}m, GPS 오차 ${x.acc}m)`).join('\n')||'기록 없음'),e.target);
+$('lcp').onclick=e=>copy('고속도로 이음 v0.9.17 시험 주행\n'+CK.map((x,i)=>`${ch[i]?'[O]':'[ ]'} ${x}`).join('\n')+'\n\n표지 대조\n'+(log.map(x=>`${x.r} 앱 ${x.a.toFixed(2)} / 표지 ${x.s.toFixed(1)} ${x.ok?'맞음':'다름'} (차이 ${Math.round((x.a-x.s)*1000)}m, GPS 오차 ${x.acc}m)`).join('\n')||'기록 없음'),e.target);
 $('lcl').onclick=()=>{if(confirm('점검표와 표지 기록을 모두 지울까요?')){log=[];ch={};store.set('log',log);store.set('ch',ch);drawT()}};
 $('sim1').onclick=()=>simulate(false);$('sim2').onclick=()=>simulate(true);
 /* ---- 도움말 ---- */
