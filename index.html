@@ -25,6 +25,7 @@ header button{min-height:44px;font-size:14px}
 .step{display:grid;gap:8px}.mv{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}.mv>b{font-size:15px}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri .btn{padding:8px 4px}#out .two .btn{font-size:17px}.rows span:first-child::after{content:" :"}
 .way{display:grid;gap:2px;justify-content:stretch;text-align:left;width:100%;padding:10px 14px;font-weight:500;font-size:15px;line-height:1.45}.way b{font-size:18px;line-height:1.35}.way.on{border:3px solid var(--sign)}.way small{font-size:14px;color:var(--sub)}
 .turn{border-block:3px solid var(--sign);padding:12px 4px;text-align:center;display:grid;gap:2px;font-size:16px}.turn b{font-size:27px;line-height:1.25}
+.tp{border:2px solid var(--sign);border-radius:12px;padding:12px 14px;display:grid;gap:8px;font-size:16px}.tp>b{font-size:18px}.tp .two .btn{min-height:48px;font-size:15px}
 .em{border:2px dashed #b97400;border-radius:12px;padding:0 14px;font-size:15px}.em summary{line-height:1.4;padding:10px 0;font-size:16px}.em>div{gap:8px}
 summary{justify-content:space-between;gap:10px}summary::after{content:"▾";flex:none;color:var(--sub)}details[open]>summary::after{content:"▴"}
 #etc details{background:var(--bg);padding:2px 12px}#etc>div{gap:8px}#etc pre{background:var(--card)}.em .two .btn{min-height:44px;font-size:15px}.em.ok{border:2px solid var(--sign)}.emr{border-top:1px solid var(--line);padding-top:8px;display:grid;gap:2px}.emr a{font-weight:700}
@@ -53,7 +54,7 @@ footer{font-size:13px;color:var(--sub)}a{color:inherit}
 #big.old{opacity:.45}
 .grow{flex:1}.tag{background:#7a4b00;color:#fff;border-radius:8px;padding:6px 12px;font-weight:700;text-align:center}
 </style></head><body><main>
-<header><h1>고속도로 이음<small>v0.9.3 강원</small></h1><button id="theme" type="button">밝게/어둡게</button></header>
+<header><h1>고속도로 이음<small>v0.9.4 강원</small></h1><button id="theme" type="button">밝게/어둡게</button></header>
 <p class="warn" id="kko" hidden>대화방 안에서는 위치가 막힐 수 있습니다. <a id="ext" href="#">기본 브라우저로 열기</a></p>
 
 <div id="find" style="display:grid;gap:12px;grid-template-columns:minmax(0,1fr)">
@@ -70,15 +71,17 @@ footer{font-size:13px;color:var(--sub)}a{color:inherit}
 <details id="etc"><summary>점검 · 안내</summary><div>
 <details id="test"><summary>모의 주행 · 시험 주행 점검</summary><div>
 <p class="msg" style="margin:0">책상에서 출동 화면을 미리 볼 수 있습니다. 실제 위치를 쓰지 않습니다.</p>
-<div class="two"><button type="button" id="sim1">정상 접근</button><button type="button" id="sim2">반대 방향</button></div>
+<div class="two"><button type="button" id="sim1">정상 접근</button><button type="button" id="sim2">반대 방향</button></div><button type="button" class="full" id="sim3">회차 모의 주행 : 강천터널 앞 (강릉방향 114.0)</button>
 <h2 style="margin:6px 0 0">시험 주행 점검표</h2><div id="chk" class="list" style="font-size:15px"></div>
 <p class="msg" style="margin:0" id="logn"></p><div class="two"><button type="button" id="lcp">결과 복사</button><button type="button" id="lcl">기록 지우기</button></div></div></details>
+<details><summary>확인된 회차 지점 목록</summary><div><p class="msg" style="margin:0">현장에서 실제로 쓰는 곳만 넣었습니다. 이정은 위성사진으로 맞춘 값이라 100m쯤 다를 수 있습니다.</p><div id="tpl" style="display:grid;gap:10px"></div></div></details>
 <details><summary>비상연결로 목록</summary><div><p class="msg" style="margin:0">한국도로공사 자료(2026.11.)입니다. 개방 여부, 통과할 수 있는 차량, 일반도로 쪽 입구는 들어 있지 않습니다. 이정을 누르면 지도가 열립니다.</p><div id="eml" style="font-size:15px;display:grid;gap:10px"></div><p class="warn">동해선 8곳은 뺐습니다. 자료의 이정이 지금 쓰는 동해선 이정과 맞지 않습니다.</p></div></details>
 <details><summary>사용 범위와 주의사항</summary><div><ul id="range"></ul><ul>
 <li><b>119 지령시스템을 대신하지 않는 보조 도구입니다.</b> 결과가 다르면 지령시스템을 우선하세요.</li>
 <li>좌표는 도로 중심선 기준이라 상·하행 차로를 구분하지 않습니다.</li>
 <li>위경도 판단은 도로 중심선과의 거리만 봅니다. 40m 이내면 가능성 높음, 150m 이내면 확인 필요로 나눕니다. 나란한 도로, 고가 위아래, 방향은 구분하지 못합니다.</li>
-<li>비상연결로는 위치 참고용입니다. 개방을 확인한 곳이 아니며, 중앙분리대 회차로는 들어 있지 않습니다.</li>
+<li>비상연결로는 위치 참고용입니다. 개방을 확인한 곳이 아닙니다.</li>
+<li>회차 지점은 현장에서 1km 이상 떨어진 곳만 안내합니다. 회차한 뒤 속도를 줄이고 부서할 거리가 필요하기 때문입니다. 물탱크차보다 큰 차량은 통과할 수 있는지 먼저 확인하세요.</li>
 <li>진입 방법의 거리는 고속도로 구간만 더한 값입니다. IC마다 양쪽 방향 진입이 되는지는 자료가 없으니 현장 표지를 확인하세요. 중앙분리대 비상회차로는 들어 있지 않습니다.</li>
 <li>로드뷰는 과거에 찍은 사진이라 공사나 통제 상황이 다를 수 있습니다. 이정은 0.1km 단위라 실제 지점과 조금 다를 수 있습니다.</li>
 <li>굽은 정도와 「오르막 정상 너머」는 도로 자료로 계산한 추정입니다. 현장에서 직접 확인하세요.</li>
@@ -162,25 +165,33 @@ const EMX={'50_149.8_1':{la:37.47070,lo:128.10676,ok:false,m:'위성사진에서
 const emx=(r,e)=>EMX[`${r.n}_${e[0].toFixed(1)}_${e[1]}`],emd=(r,e)=>e[1]?dn(r,e[1]):'양방향';
 // 현장 앞쪽(진입 후 달려갈 방향)에 있고 진입 IC보다 가까운 곳만
 function emer(r,k,d){if(!d)return[];const i=access(r,k,d).in,L=i?D(i,k):45;return r.em.filter(e=>(!e[1]||e[1]==d)&&(k-e[0])*d>=0&&Math.abs(k-e[0])<L).sort((a,b)=>Math.abs(k-a[0])-Math.abs(k-b[0])).slice(0,2)}
+// 확인된 회차 지점(중앙분리대 개구부). d: 이 방향으로 달리다가 돌리는 곳, la·lo: 지도 핀, rv: 로드뷰 좌표
+const TP=[{n:'50',k:102.5,d:-1,nm:'강천터널 앞',mk:'강천터널 들어가기 직전 왼쪽',v:'물탱크차 회차 가능',la:37.24353,lo:127.74145,rv:[37.24358,127.74148]}];
+const tps=(r,d)=>TP.filter(x=>x.n==r.n&&x.d==d).map(x=>[x.nm,x.k,x]); // IC와 같은 [이름, 이정] 모양, 셋째 값이 있으면 개구부
+// d 방향으로 달릴 때 k 다음에 돌릴 수 있는 곳(IC와 개구부). 개구부는 현장(sc)에서 1km 이상 떨어진 곳만: 돌린 뒤 감속·부서할 거리
+function turns(r,k,d,sc){return[...downstream(r,k,d).filter(isIC),...tps(r,d).filter(x=>(x[1]-k)*d>0&&(sc==null||Math.abs(x[1]-sc)>=.95))].sort((a,b)=>D(a,k)-D(b,k))}
+const trn=x=>x[2]?`${x[0]}에서 회차`:`${x[0]}에서 나가 회차`;
 // 진입 방법. A: 현장 앞쪽 IC로 바로 진입 / B: 현장을 지나서 있는 IC로 들어가 반대로 달린 뒤 A의 IC에서 회차
 let me=null,via=null,vk='';
 const icp=(r,n)=>pt(r,Math.max(r.lo,Math.min(end(r),Math.round(n[1]*10)))),far=(p,q)=>Math.hypot((p[1]-q[1])*Math.cos(37.7*Math.PI/180)*111320,(p[0]-q[0])*111000)/1000;
 function ways(r,k,d){const a=access(r,k,d),L=[];if(!d||!a.in)return{a,L};
-  L.push({id:'A',ic:a.in,go:d,km:D(a.in,k)});if(a.next)L.push({id:'B',ic:a.next,go:-d,turn:a.in,km:D(a.next,a.in[1])+D(a.in,k)});
+  L.push({id:'A',ic:a.in,go:d,km:D(a.in,k)});if(a.next){const T=tps(r,-d).filter(x=>(k-x[1])*d>=.95&&D(x,k)<D(a.in,k)).sort((x,y)=>D(x,k)-D(y,k))[0]||a.in;L.push({id:'B',ic:a.next,go:-d,turn:T,fb:T[2]?a.in:null,km:D(a.next,T[1])+D(T,k),fkm:D(a.next,a.in[1])+D(a.in,k)});if(T[2])L.reverse()}
   if(me)for(const w of L)w.far=far(me,icp(r,w.ic));
-  if(me&&L[1]&&L[1].far<L[0].far)L.reverse();return{a,L}}
+  if(me)L.sort((x,y)=>x.far-y.far);return{a,L}}
 function wayBox(r,k,d){
   const{a,L}=ways(r,k,d),key=r.n+k+d;if(vk!=key){vk=key;via=null}
   const w=L.find(x=>x.id==via)||L[0],two=L.length>1,bad=a.next&&(!w||w.id=='B'||D(a.next,k)<D(a.in,k));let h='';
   if(bad)h+=`<div class="warn"><b>${tgn(a.next[0])}에서 ${dn(r,d)} 진입 금지</b><br>현장이 뒤쪽이라 점점 멀어집니다.</div>`;
   if(!w)return h+`<div class="ic"><small>이 방향 앞쪽에 IC가 없습니다</small><b>${a.jc?a.jc[0]+'에서 연결':'노선 시작 구간'}</b><small>연결 노선에서 들어오는 길과 회차 지점을 상황실에 확인하세요.</small></div>`;
-  h+=L.map(x=>`<button type="button" class="way${x==w?' on':''}" data-w="${x.id}" aria-pressed="${x==w}"><b>${two?`방법 ${x.id} : `:'진입 : '}${tgn(x.ic[0])} → ${dn(r,x.go)}</b><span>${x.turn?`${x.turn[0]}에서 회차 → ${dn(r,d)} · 고속도로 ${km(x.km)}`:`현장까지 ${km(x.km)}`}</span>${x.far!=null?`<small>내 위치에서 직선 ${km(x.far)}</small>`:''}</button>`).join('');
+  h+=L.map(x=>`<button type="button" class="way${x==w?' on':''}" data-w="${x.id}" aria-pressed="${x==w}"><b>${two?`방법 ${x.id} : `:'진입 : '}${tgn(x.ic[0])} → ${dn(r,x.go)}</b><span>${x.turn?`${x.turn[0]}에서 회차 → ${dn(r,d)} · 고속도로 ${km(x.km)}`:`현장까지 ${km(x.km)}`}</span>${x.fb?`<small>회차 못 하면 : ${x.fb[0]} 회차 · ${km(x.fkm)}</small>`:''}${x.far!=null?`<small>내 위치에서 직선 ${km(x.far)}</small>`:''}</button>`).join('');
   if(two&&!me)h+='<button type="button" id="near" class="full" style="font-size:15px">내 위치에서 가까운 요금소를 위로</button>';
-  h+=`<div class="turn"><span>${tgn(w.ic[0])} 통과 후</span><b>${dn(r,w.go)}으로 진입</b>${w.turn?`<span>${w.turn[0]}에서 나가 회차 → ${dn(r,d)} 재진입</span>`:''}</div>`;
+  h+=`<div class="turn"><span>${tgn(w.ic[0])} 통과 후</span><b>${dn(r,w.go)}으로 진입</b>${w.turn?`<span>${trn(w.turn)} → ${dn(r,d)}${w.turn[2]?'':' 재진입'}</span>`:''}</div>`;if(w.fb)h+=tpBox(r,w.turn[2],w.fb);
   if([w.ic,w.turn].some(n=>n&&n[0].includes('하이패스')))h+='<div class="warn">하이패스 전용 IC가 있습니다. 대형 소방차는 인터폰으로 개방을 요청해야 할 수 있습니다.</div>';
   if(D(a.in,k)<1)h+=`<div class="warn">${a.in[0]}와 1km 이내입니다. 합류 지점이 현장보다 앞일 수 있으니 상황실에 확인하세요.</div>`;
   const ok=TG[w.ic[0]];
   return h+`<a class="btn p full" id="nav" style="min-height:60px;font-size:19px" target="_blank" rel="noopener" href="${tgu(w.ic[0])}">① ${tgn(w.ic[0])}${ok?'로 내비':' 지도에서 찾기'}</a>${ok?'':`<p class="msg" style="margin:0">요금소가 나오지 않으면 <a target="_blank" rel="noopener" href="${kk.find(w.ic[0].replace(' ',''))}">${w.ic[0]}로 찾기</a></p>`}`}
+const tpl=(r,x)=>`<div class="two">${ln(pin(`회차 지점 ${x.nm} ${r.name} ${x.k.toFixed(1)}k`,[x.la,x.lo]),'회차 지점 카카오맵')}${ln(kk.rv(x.rv),'회차 지점 로드뷰')}</div>`;
+function tpBox(r,x,fb){return`<div class="tp"><b>회차 지점 : ${x.nm} (약 ${x.k.toFixed(1)}k)</b><span>${x.mk} · ${x.v}</span>${tpl(r,x)}<div class="warn">반대편 1차로로 들어갑니다. <b>반대편 차량 통제와 개방을 확인한 뒤 회차</b>하세요. 안 되면 ${fb[0]}까지 갑니다.</div></div>`}
 function locate1(b){if(!navigator.geolocation||!isSecureContext){if(b)b.textContent='현재 위치를 쓸 수 없습니다';return}
   if(b)b.textContent='위치 찾는 중';navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];if(!$('out').hidden&&!G)out()},()=>{if(b&&b.isConnected)b.textContent='현재 위치를 쓸 수 없습니다'},{enableHighAccuracy:false,maximumAge:60000,timeout:10000})}
 // 현장 앞 500m의 굽은 정도: 200m씩 방위 변화로 반경을 어림한다
@@ -299,7 +310,7 @@ const MX=Math.cos(37.7*Math.PI/180)*111320,MY=111000;
 R.forEach(r=>r.m=r.p.map(p=>[p[1]*MX,p[0]*MY]));
 function proj(r,la,lo){const x=lo*MX,y=la*MY,m=r.m;let b=1e18,k=0;for(let i=0;i<m.length-1;i++){const ax=m[i][0],ay=m[i][1],dx=m[i+1][0]-ax,dy=m[i+1][1]-ay;let u=((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy);u=u<0?0:u>1?1:u;const ex=ax+dx*u-x,ey=ay+dy*u-y,d=ex*ex+ey*ey;if(d<b){b=d;k=(r.lo+i+u)/10}}return{d:Math.sqrt(b),k}}
 let G=null;
-function fresh(){const W=ways(sel,t/10,dir).L,w=W.find(x=>x.id==via)||W[0]||null;return{w,back:!!(w&&w.turn),up:false,tT:null,r:sel,k:t/10,d:dir,q:held(),on:null,cnt:0,cand:null,anchor:null,td:0,last:null,fired:{},cur:null,far:null}}
+function fresh(){const W=ways(sel,t/10,dir).L,w=W.find(x=>x.id==via)||W[0]||null;return{w,tp:{},lt:null,back:!!(w&&w.turn),up:false,tT:null,r:sel,k:t/10,d:dir,q:held(),on:null,cnt:0,cand:null,anchor:null,td:0,last:null,fired:{},cur:null,far:null}}
 // 위치 1건 처리: 화면과 분리해 시험 가능
 function feed(g,la,lo,acc,now){
   g.last=now;g.acc=acc;g.pos=[la,lo];if(acc>150){g.weak=true;return}g.weak=false;
@@ -308,6 +319,8 @@ function feed(g,la,lo,acc,now){
   g.off=0;if(g.on!=a.r){if(g.cand!=a.r){g.cand=a.r;g.cnt=1}else g.cnt++;if(g.cnt<3)return;g.on=a.r;g.anchor=a.k;g.td=0}
   g.cur=a.k;const need=Math.max(.08,acc*2.5/1000),mv=a.k-g.anchor;if(Math.abs(mv)>=need){g.td=Math.sign(mv);g.anchor=a.k}
   else if(g.td&&mv*g.td>0)g.anchor=a.k}
+// 1km 안에서 처음 나타난 개구부는 급하게 돌게 되므로 안내하지 않는다(계획한 회차 지점은 예외)
+function okT(g,L){return L.filter(x=>{if(!x[2])return true;const c=x[2].k;if(g.tp[c]==null)g.tp[c]=D(x,g.cur)>=1||!!(g.w&&g.w.turn&&g.w.turn[2]==x[2]);return g.tp[c]})}
 function judge(g,now){
   const A=access(g.r,g.k,g.d||g.td||1);
   if(!g.last)return{s:'wait'};
@@ -315,9 +328,9 @@ function judge(g,now){
   if(g.weak)return{s:'weak'};
   if(!g.on)return{s:'off',A};
   if(g.on!=g.r)return{s:'other'};
-  const rel=g.k-g.cur,dist=Math.abs(rel),nx=g.td?downstream(g.r,g.cur,g.td).filter(isIC):[];
+  const rel=g.k-g.cur,dist=Math.abs(rel),nx=g.td?okT(g,turns(g.r,g.cur-g.td*.2,g.td,g.k).filter(x=>x[2]||(x[1]-g.cur)*g.td>0)):[];
   if(!g.td)return{s:'still',dist};
-  if(g.d&&g.td!=g.d){const ahead=rel*g.td>0,turn=ahead?downstream(g.r,g.k,g.td).filter(isIC)[0]:nx[0];return{s:g.back?'turn':'wrong',dist,turn,ahead}}
+  if(g.d&&g.td!=g.d){const ahead=rel*g.td>0,turn=ahead?okT(g,turns(g.r,g.k,g.td,g.k))[0]:nx[0];return{s:g.back?'turn':'wrong',dist,turn,ahead}}
   if(rel*g.td>0)g.up=true;
   if(rel*g.td<-.1)return{s:'past',dist,turn:nx[0]};
   if(dist<=.1)return{s:'here',dist};
@@ -336,25 +349,32 @@ function paint(){
   else if(j.s=='lost'){c='mid';const tn=G.on&&r==G.on&&r.st.some(s=>s[4]&&G.cur>=s[1]-.3&&G.cur<=s[2]+.3);h=`위치 신호 끊김 · ${j.age}초 전<small>${tn?'터널 구간일 수 있습니다. ':''}아래 숫자는 마지막으로 확인된 값입니다.</small>`;if(G.lastBig)big=G.lastBig}
   else if(j.s=='weak'){c='mid';h=`위치가 부정확합니다<small>오차 약 ${Math.round(G.acc)}m · 표지를 직접 확인하세요.</small>`;big=G.lastBig||''}
   else if(j.s=='off'&&G.tT&&G.tx>3){c='mid';h=`고속도로 위치를 다시 찾는 중<small>회차 지점은 ${G.tT[0]}입니다.</small>`}
+  else if(j.s=='off'&&G.tT&&G.tT[2]){c='mid';h=`${G.tT[0]} 회차 지점<small>반대편 차량 통제를 확인한 뒤 회차하세요.</small>`;big=`<small>회차 후</small><b style="font-size:44px">${dn(r,G.re)}</b>`}
   else if(j.s=='off'&&G.tT){c='mid';const z=G.re!=G.d&&A&&A.in;h=`${G.tT[0]} 회차 중<small>${dn(r,G.re)}으로 다시 진입하세요.${z?` 그다음 ${A.in[0]}에서 한 번 더 회차합니다.`:''}</small>`;big=`<small>요금소 통과 후</small><b style="font-size:44px">${dn(r,G.re)}</b>`;once('re'+G.tT[0]+G.re,`회차 후 ${dn(r,G.re)}으로 진입하세요.`)}
-  else if(j.s=='off'){const W=G.w;h=W?`${tgn(W.ic[0])} 통과 후 ${dn(r,W.go)}<small>${W.turn?`${W.turn[0]}에서 회차합니다.`:'진입하면 남은 거리로 바뀝니다.'}</small>`:'고속도로 밖<small>진입하면 남은 거리로 바뀝니다.</small>';
+  else if(j.s=='off'){const W=G.w;h=W?`${tgn(W.ic[0])} 통과 후 ${dn(r,W.go)}<small>${W.turn?`${W.turn[0]}에서 회차합니다.${W.fb?` 안 되면 ${W.fb[0]}.`:''}`:'진입하면 남은 거리로 바뀝니다.'}</small>`:'고속도로 밖<small>진입하면 남은 거리로 바뀝니다.</small>';
     if(W){const p=icp(r,W.ic),x=Math.hypot((p[1]-G.pos[1])*MX,(p[0]-G.pos[0])*MY)/1000;big=B(`${W.ic[0]}까지 직선거리`,x);if(x<=2)once('gate',`요금소 통과 후 ${dn(r,W.go)}으로 진입하세요.`);rows.push(['진입 IC',`<a target="_blank" rel="noopener" href="${tgu(W.ic[0])}">${tgn(W.ic[0])}${TG[W.ic[0]]?'로 내비':' 지도에서 찾기'}</a>`])}
     const e=emer(r,G.k,G.d).filter(e=>!e[3])[0];if(e)rows.push(['비상연결로',`${e[0].toFixed(1)}k · 개방 확인 필요`]);
     if(W);else if(A&&A.jc)rows.push(['진입',A.jc[0]+'에서 연결']);else if(!G.d)rows.push(['진입 IC','방향 확인 후 결정'])}
   else if(j.s=='other'){c='mid';h=`지금은 ${G.on.name}<small>현장은 ${r.name}입니다. 분기점을 확인하세요.</small>`;big=''}
-  else if(j.s=='turn'){c='mid';const T=j.turn,x=T?D(T,G.cur):0;G.tT=T;G.tx=x;G.re=G.d;h=T?`회차 지점으로 이동 중<small>${T[0]}에서 나가 ${dn(r,G.d)}으로 다시 진입하세요.</small>`:'회차 지점 자료가 없습니다<small>상황실에 회차 위치를 확인하세요.</small>';if(T)big=B(`회차 지점 ${T[0]}까지`,x);
+  else if(j.s=='turn'){c='mid';const T=j.turn,x=T?D(T,G.cur):0,P=T&&T[2],L=G.lt;G.tT=T;G.tx=x;G.re=G.d;G.lt=T;
+    const fb=P?downstream(r,P.k,G.td).filter(isIC)[0]:null,no=fb?` 안 되면 ${fb[0]}.`:'';
+    if(L&&L[2]&&T&&T!=L&&T[0]!=L[0]){G.ms=L[0];once('ms'+L[0],`${L[0]} 회차 지점을 지나쳤습니다. ${T[0]}에서 회차하세요.`,true)}
+    if(P&&x<=.2){h=`회차 지점 부근<small>${P.mk}. <b>반대편 차량 통제를 확인한 뒤 회차하세요.</b>${no}</small>`;big=`<small>회차 후</small><b style="font-size:44px">${dn(r,G.d)}</b>`;once('tp'+P.k,'회차 지점 부근입니다. 반대편 차량 통제를 확인한 뒤 회차하세요.',true)}
+    else{h=T?`회차 지점으로 이동 중<small>${P?`${P.mk}입니다.${no}`:`${G.ms?`${G.ms}을 지나쳤습니다. `:''}${T[0]}에서 나가 ${dn(r,G.d)}으로 다시 진입하세요.`}</small>`:'회차 지점 자료가 없습니다<small>상황실에 회차 위치를 확인하세요.</small>';if(T)big=B(`회차 지점 ${T[0]}까지`,x)}
     rows.push(['현장',j.ahead?`반대편 차로 · ${km(j.dist)} 앞`:`반대편 차로 · ${km(j.dist)} 뒤`]);
-    if(j.dist<=.3&&j.ahead)once('opp','곧 반대편 차로에 현장이 있습니다.');if(T&&x<=2)once('t2'+T[0],'회차 지점까지 이 킬로미터입니다.')}
+    if(j.dist<=.3&&j.ahead)once('opp','곧 반대편 차로에 현장이 있습니다.');
+    if(T&&!P&&x<=2)once('t2'+T[0],'회차 지점까지 이 킬로미터입니다.');
+    if(P&&x>.2)for(const[y,w]of[[.5,`회차 지점 오백 미터 앞. ${P.mk}입니다. 속도를 줄이세요.`],[1,'회차 지점까지 일 킬로미터입니다.'],[2,`${P.nm} 회차 지점까지 이 킬로미터입니다.`]])if(x<=y){if(y==.5||x>y-.3)once('p'+y+P.k,w);for(const z of[1,2])if(z>y)G.fired['p'+z+P.k]=1;break}}
   else if(j.s=='still'){h='진행 방향 확인 중<small>조금 더 이동하면 판단합니다.</small>';big=B('현장까지',j.dist)}
   else if(j.s=='wrong'){c='bad';h=`반대 방향으로 가고 있습니다<small>현장은 ${dn(r,G.d)} · 현재 ${dn(r,G.td)}${j.turn?` · 돌릴 곳 ${j.turn[0]}`:''}</small>`;big=B('현장과의 이정 차이',j.dist);if(!G.fired['w'+G.td])G.fired.w1=G.fired['w-1']=0;once('w'+G.td,'반대 방향입니다. 방향을 확인하세요.',true)}
-  else if(j.s=='past'){c='bad';G.back=true;G.tT=j.turn;G.tx=j.turn?D(j.turn,G.cur):0;G.re=-G.d;h=(G.up?'현장을 지나쳤습니다':'현장에서 멀어지고 있습니다')+`<small>${j.turn?`다음 ${j.turn[0]}에서 나가 돌리세요.`:'앞쪽에 IC 자료가 없습니다'}</small>`;big=B(G.up?'지나온 거리':'현장과의 거리',j.dist);once('past',G.up?'현장을 지나쳤습니다.':'잘못 진입했습니다. 현장에서 멀어지고 있습니다.',true)}
+  else if(j.s=='past'){c='bad';G.back=true;G.tT=j.turn;G.tx=j.turn?D(j.turn,G.cur):0;G.re=-G.d;h=(G.up?'현장을 지나쳤습니다':'현장에서 멀어지고 있습니다')+`<small>${j.turn?(j.turn[2]?`${j.turn[2].mk}에서 돌리세요. 반대편 통제 확인.`:`다음 ${j.turn[0]}에서 나가 돌리세요.`):'앞쪽에 IC 자료가 없습니다'}</small>`;big=B(G.up?'지나온 거리':'현장과의 거리',j.dist);once('past',G.up?'현장을 지나쳤습니다.':'잘못 진입했습니다. 현장에서 멀어지고 있습니다.',true)}
   else if(j.s=='here'){c='good';h='현장 부근<small>표지와 주변을 직접 확인하세요.</small>';big=`<small>사고 지점 이정</small><b>${G.k.toFixed(1)}</b>`;once('here','현장 부근입니다.')}
   else{c=G.d?'good':'mid';h=G.d?`방향 일치<small>${dn(r,G.d)}으로 가고 있습니다.</small>`:`사고 방향 미확인<small>현재 ${dn(r,G.td)}으로 가고 있습니다.</small>`;big=B('현장까지',j.dist);G.fired.w1=G.fired['w-1']=0;
     for(const[x,w]of[[.5,'오백 미터'],[1,'일 킬로미터'],[2,'이 킬로미터']])if(j.dist<=x){if(j.dist>x-.4&&!G.fired[x])say('현장까지 '+w);for(const y of[.5,1,2])if(y>=x)G.fired[y]=1;break}}
   if(G.cur!=null&&G.on&&j.s!='lost'&&j.s!='weak')rows.push(['현재 이정',`${G.on.name} ${G.cur.toFixed(1)}`]);
   if(!['off','turn','past','wait','lost','weak'].includes(j.s)&&G.on)G.tT=null;
-  if(j.s=='ok'){if(j.next&&D(j.next,G.cur)<j.dist)rows.push(['다음 IC',`${j.next[0]} · ${km(D(j.next,G.cur))}`]);const n=access(r,G.k,G.td).next;if(n)rows.push(['현장을 지나치면',n[0]])}
-  if((j.s=='wrong'||j.s=='past')&&j.turn)rows.push(['돌릴 수 있는 IC',`${j.turn[0]} · ${km(D(j.turn,G.cur))}`]);
+  if(j.s=='ok'){const c=downstream(r,G.cur,G.td).filter(isIC)[0],n=turns(r,G.k,G.td,G.k)[0];if(c&&D(c,G.cur)<j.dist)rows.push(['다음 IC',`${c[0]} · ${km(D(c,G.cur))}`]);if(n)rows.push(['현장을 지나치면',n[0]+(n[2]?' 회차':'')])}
+  if((j.s=='wrong'||j.s=='past')&&j.turn)rows.push([j.turn[2]?'회차 지점':'돌릴 수 있는 IC',`${j.turn[0]} · ${km(D(j.turn,G.cur))}`]);
   const sg=c+h;if(st.dataset.s!=sg){st.dataset.s=sg;st.className=c;st.innerHTML=h}
   if(['ok','wrong','still','turn'].includes(j.s))G.lastBig=big;$('big').innerHTML=big;$('big').className=j.s=='lost'||j.s=='weak'?'old':'';
   $('dr').innerHTML=rows.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('');$('mark').disabled=!(G.on&&G.cur!=null&&j.s!='lost');G.state=j.s}
@@ -370,6 +390,10 @@ function simulate(rev){
   via='A';vk=sel.n+t/10+dir;stop();G=fresh();G.back=false;const d=(G.d||1)*(rev?-1:1),r=G.r;let k=G.k-d*4,n=Date.now();k=Math.max(r.lo/10,Math.min(end(r)/10-.01,k));G.now=()=>n;
   $('simtag').hidden=false;$('tb').hidden=true;open_();
   sim=setInterval(()=>{k+=d*.06;n+=2000;const i=k*10-r.lo,a=Math.floor(i);if(a<0||a>=r.p.length-1||(k-G.k)*d>1.2){clearInterval(sim);return}const u=i-a,p=r.p[a],q=r.p[a+1];feed(G,p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,8,n);paint()},400)}
+// 회차 모의 주행: 문막 → 인천방향 → 강천터널 앞 회차 → 강릉방향 → 현장
+function simT(){co=null;sel=R[0];t=1140;dir=1;role=note='';$('q').value='114.0';vk=sel.n+114+1;via='B';stop();G=fresh();const r=G.r;let k=105,d=-1,w=0,n=Date.now();G.now=()=>n;$('simtag').hidden=false;$('tb').hidden=true;open_();
+  sim=setInterval(()=>{n+=2000;if(d<0&&k<=102.5){if(++w>8)d=1}else k+=d*(d>0&&k>103.5&&k<111?.15:.05);const i=k*10-r.lo,a=Math.floor(i);if(k>114.3){clearInterval(sim);return}const u=i-a,p=r.p[a],q=r.p[a+1];feed(G,p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,8,n);paint()},400)}
+$('sim3').onclick=simT;
 const sbtn=()=>$('snd').textContent=sound?'소리 켬':'소리 끔';
 $('snd').onclick=()=>{sound=!sound;store.set('snd',sound);sbtn();if(sound)say('소리를 켰습니다.')};
 $('dx').onclick=()=>{stop();out()};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G)wake()});
@@ -381,13 +405,14 @@ function drawT(){$('chk').innerHTML=CK.map((x,i)=>`<label style="display:flex;ga
 $('chk').onchange=e=>{ch[e.target.dataset.i]=e.target.checked;store.set('ch',ch)};
 let mk7=null;$('mark').onclick=()=>{if(!G||G.cur==null)return;const s=Math.round(G.cur*5)/5;mk7={r:G.on.name,a:+G.cur.toFixed(2),s:+s.toFixed(1),acc:Math.round(G.acc)};$('askt').textContent=`방금 지난 표지 숫자가 ${mk7.s.toFixed(1)}입니까?`;$('ask').hidden=false;$('ask').scrollIntoView({block:'end'})};
 const ans=ok=>{log.push({...mk7,ok});store.set('log',log);$('ask').hidden=true;drawT()};$('ay').onclick=()=>ans(true);$('an').onclick=()=>ans(false);
-$('lcp').onclick=e=>copy('고속도로 이음 v0.9.3 시험 주행\n'+CK.map((x,i)=>`${ch[i]?'[O]':'[ ]'} ${x}`).join('\n')+'\n\n표지 대조\n'+(log.map(x=>`${x.r} 앱 ${x.a.toFixed(2)} / 표지 ${x.s.toFixed(1)} ${x.ok?'맞음':'다름'} (차이 ${Math.round((x.a-x.s)*1000)}m, GPS 오차 ${x.acc}m)`).join('\n')||'기록 없음'),e.target);
+$('lcp').onclick=e=>copy('고속도로 이음 v0.9.4 시험 주행\n'+CK.map((x,i)=>`${ch[i]?'[O]':'[ ]'} ${x}`).join('\n')+'\n\n표지 대조\n'+(log.map(x=>`${x.r} 앱 ${x.a.toFixed(2)} / 표지 ${x.s.toFixed(1)} ${x.ok?'맞음':'다름'} (차이 ${Math.round((x.a-x.s)*1000)}m, GPS 오차 ${x.acc}m)`).join('\n')||'기록 없음'),e.target);
 $('lcl').onclick=()=>{if(confirm('점검표와 표지 기록을 모두 지울까요?')){log=[];ch={};store.set('log',log);store.set('ch',ch);drawT()}};
 $('sim1').onclick=()=>simulate(false);$('sim2').onclick=()=>simulate(true);
 /* ---- 시작 ---- */
 function theme(v){document.documentElement.dataset.t=v}theme(store.get('t',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 $('theme').onclick=()=>{const v=document.documentElement.dataset.t=='dark'?'light':'dark';theme(v);store.set('t',v)};
 $('q').oninput=run;$('q').onpaste=e=>{const x=e.clipboardData&&e.clipboardData.getData('text');if(x&&/[\r\n]/.test(x)){e.preventDefault();$('q').value=x.replace(/\s+/g,' ').trim();run()}};$('q').onkeydown=e=>{if(e.key=='Enter')$('q').blur()};$('clr').onclick=()=>{$('q').value='';run();$('q').focus()};
+$('tpl').innerHTML=TP.map(x=>{const r=R.find(r=>r.n==x.n);return`<div class="tp"><b>${x.nm} : ${r.name} 약 ${x.k.toFixed(1)}k</b><span>${dn(r,x.d)}으로 가다가 ${dn(r,-x.d)}으로 회차 · ${x.mk} · ${x.v}</span>${tpl(r,x)}</div>`}).join('');
 $('eml').innerHTML=R.map(r=>[r,r.em.filter(e=>inG(r,Math.round(e[0]*10)))]).filter(x=>x[1].length).map(([r,l])=>`<div><b>${r.name} ${l.length}곳</b>${l.map(e=>`<div style="padding:6px 0;border-top:1px solid var(--line)">${eml(r,e)}${e[0].toFixed(1)}k</a> ${emd(r,e)} · ${area(r,Math.round(e[0]*10))} · ${esc(e[2])}${e[3]?`<br><span style="color:var(--warn)">${e[3]}</span>`:''}</div>`).join('')}</div>`).join('');
 $('range').innerHTML=R.map(r=>`<li>${r.name}: ${f1(r.gs)}~${f1(end(r))}km (숫자가 커지는 쪽이 ${r.up}방향)</li>`).join('');
 function fromLink(){const m=location.hash.match(/^#go=(\d+)_(\d{1,3}\.\d)_(up|dn|na)(_q)?$/);if(!m)return false;const r=R.find(x=>x.n==m[1]),k=Math.round(m[2]*10);if(!r||!inG(r,k)){run();$('msg').textContent='링크의 위치를 찾을 수 없습니다. 이정을 직접 넣어 주세요.';return true}
