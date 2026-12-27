@@ -129,13 +129,28 @@ mark.appView{display:inline-block;white-space:nowrap;word-break:keep-all;backgro
 .camGuide ol li{padding:2px 0}
 .camGuide li::marker{font-weight:800}
 .hb .camGuide p{color:var(--sub);font-size:14px;margin:4px 0 0}
+/* 검색 화면과 결과 화면의 공통 조작 버튼 */
+#clr,.card .top #chg{
+ --edit-bg:#edf3fa;--edit-line:#7286a0;--edit-over:#dde9f7;--edit-down:#c6d9ef;
+ flex:none;min-width:72px;min-height:58px;padding:8px 10px;
+ font-size:16px;font-weight:700;line-height:1.35;white-space:nowrap;
+ background-color:var(--edit-bg);color:var(--ink);border:1px solid var(--edit-line);border-radius:10px;
+}
+:root[data-t=dark] :is(#clr,.card .top #chg){
+ --edit-bg:#293b59;--edit-line:#8097b8;--edit-over:#354d70;--edit-down:#405d83;color:#fff
+}
+@media(hover:hover) and (pointer:fine){
+ :is(#clr,.card .top #chg):not(:disabled):hover{background-color:var(--edit-over);border-color:var(--ink)}
+}
+:is(#clr,.card .top #chg):not(:disabled):active{background-color:var(--edit-down);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media(max-width:369px){.card .top #chg{width:100%}}
 </style></head><body><main>
-<header><div class="bd"><span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4 4 20M15.5 4 20 20M12 4.5v2.5M12 11v2.5M12 17.5V20"/></svg></span><h1><small>강원 · v0.9.17</small>고속도로<i aria-hidden="true"></i><em>이음</em></h1></div><div class="hr"><button id="hop" type="button" aria-haspopup="dialog">도움말</button><button id="theme" type="button"></button></div></header>
+<header><div class="bd"><span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4 4 20M15.5 4 20 20M12 4.5v2.5M12 11v2.5M12 17.5V20"/></svg></span><h1><small>강원 · v0.9.19</small>고속도로<i aria-hidden="true"></i><em>이음</em></h1></div><div class="hr"><button id="hop" type="button" aria-haspopup="dialog">도움말</button><button id="theme" type="button"></button></div></header>
 <p class="warn" id="kko" hidden>대화방 안에서는 위치가 막힐 수 있습니다. <a id="ext" href="#">기본 브라우저로 열기</a></p>
 
 <div id="find" style="display:grid;gap:12px;grid-template-columns:minmax(0,1fr)">
 <section><h2><label for="q">이정표지 숫자, 위경도, 시설 이름</label></h2>
-<div class="in"><input id="q" autocomplete="off" enterkeyhint="done" placeholder="150.2 · 위경도 · 횡성휴게소"><button id="clr" type="button">지우기</button></div>
+<div class="in"><input id="q" autocomplete="off" enterkeyhint="done" placeholder="150.2 · 위경도 · 횡성휴게소"><button id="clr" type="button">초기화</button></div>
 <p class="msg" id="msg" role="status"></p></section>
 <section id="s0" class="vd" hidden role="status"></section>
 <section id="s1" hidden><h2 id="h1"></h2><div class="list" id="cands"></div><p class="warn" id="gw" hidden style="margin-top:8px"></p></section>
@@ -174,7 +189,7 @@ mark.appView{display:inline-block;white-space:nowrap;word-break:keep-all;backgro
 </main>
 <dialog id="hd" aria-labelledby="hdt"><div class="hdh"><h2 id="hdt">도움말</h2><button id="hx" type="button">닫기</button></div><label id="pref11">캐릭터 표시<select id="mode11"><option value="scene">주간·야간 배경</option><option value="group">투명 배경</option><option value="off">표시 안 함</option></select></label><div id="help"><div>
 
-<details><summary>1. 3단계 사용법</summary><div class="hb" style="display:block"><ol><li><b>위치 입력</b> : 이정(예: 영동 강릉 114.0), 위경도, 지번 가운데 하나를 넣고 방향을 고릅니다. 이정은 소수점까지 넣으세요.</li><li><b>진입 확인</b> : 들어갈 요금소와 <b>통과 후 방향</b>을 확인합니다. 차량 내비 목적지는 요금소로 넣으세요. 사고 지점을 넣으면 옆 일반도로로 안내될 수 있습니다.</li><li><b>부서 위치 확인</b> : 이동하면서 로드뷰와 상황지도로 현장 앞 도로를 봅니다.</li></ol><p>조작은 운전자가 아닌 선탑자가 하세요.</p></div></details>
+<details><summary>1. 3단계 사용법</summary><div class="hb" style="display:block"><ol><li><b>위치 입력</b> : 이정(예: 영동 강릉 114.0), 위경도, 지번 가운데 하나를 넣고 방향을 고릅니다. 이정은 소수점까지 넣으세요.</li><li><b>진입 확인</b> : 들어갈 요금소와 <b>통과 후 방향</b>을 확인합니다. 차량 내비 목적지는 요금소로 넣으세요. 사고 지점을 넣으면 옆 일반도로로 안내될 수 있습니다.</li><li><b>부서 위치 확인</b> : 이동하면서 로드뷰와 상황지도로 현장 앞 도로를 봅니다.</li></ol><p><b>재검색</b>을 누르면 입력한 내용을 유지한 채 검색 화면으로 돌아갑니다. 노선이나 방향을 다시 선택할 수 있습니다.</p><p><b>초기화</b>를 누르면 검색창이 비워집니다. 화면 모드와 캐릭터 설정은 그대로 유지됩니다.</p><p>조작은 운전자가 아닌 선탑자가 하세요.</p></div></details>
 <details><summary>2. 방법 A · B와 회차 지점</summary><div class="hb" style="display:block"><ul><li><b>방법 A</b> : 현장 앞쪽 요금소로 들어가 바로 현장으로 갑니다.</li><li><b>방법 B</b> : 현장을 지난 쪽 요금소로 들어가 반대로 달린 뒤 회차합니다.</li><li><b>요금소 통과 후 방향</b>을 꼭 확인하세요. 「진입 금지」가 나온 방향으로 가면 현장에서 멀어집니다.</li><li><b>회차 지점</b> : 현장에서 실제로 쓰는 중앙분리대 개구부입니다. 반대편 차량 통제와 개방을 확인한 뒤 회차하고, 안 되면 표시된 IC까지 갑니다.</li><li><b>비상연결로</b> : 「개방 확인 필요」는 참고용입니다. 개방이 확인되기 전에는 요금소로 가세요.</li></ul></div></details>
 <details><summary>3. 굽은 정도와 경사</summary><div class="hb" style="display:block"><div id="gd"></div></div></details>
 <details><summary>4. 부서 위치용 로드뷰</summary><div class="hb" style="display:block"><ul><li><b>200m 전 · 100m 전 · 재난지점</b>은 선택한 방향 기준입니다. 재난지점은 상단 현장 로드뷰와 같습니다. 500m 전은 아래 링크에서 확인하세요. 자료 범위 밖의 지점은 표시되지 않습니다. 갓길 폭, 굽은 길, 터널 출구를 미리 보세요.</li><li>찍은 날짜가 화면에 나옵니다. 지금의 공사나 통제 상황과 다를 수 있습니다.</li><li>반대편 차로가 보이면 화면의 화살표로 옮기세요.</li></ul></div></details>
@@ -478,7 +493,7 @@ function out(){
   else ic=wayBox(r,k,dir);
   const rw=a&&a.alt?`<div class="rows"><div><span>그 앞 IC</span><span>${a.alt[0]} · ${km(D(a.alt,k))}</span></div></div>`:'';
   const supplement=(emBox(r,k,dir)+rw).trim();
-  $('out').innerHTML=`<section class="card"><div class="top"><div class="sign" aria-hidden="true"><b>${A}</b><i>.${B}</i></div><div class="where">${bg(r)}<br>${dn(r,dir)}<small>${area(r,t)}${note?' · '+note:''}${co?`<br>받은 좌표 기준 · 중심선에서 ${mt((co.c.find(x=>x.r==r)||co.b).d)}`:''}</small></div><button type="button" id="chg">바꾸기</button></div>
+  $('out').innerHTML=`<section class="card"><div class="top"><div class="sign" aria-hidden="true"><b>${A}</b><i>.${B}</i></div><div class="where">${bg(r)}<br>${dn(r,dir)}<small>${area(r,t)}${note?' · '+note:''}${co?`<br>받은 좌표 기준 · 중심선에서 ${mt((co.c.find(x=>x.r==r)||co.b).d)}`:''}</small></div><button type="button" id="chg">재검색</button></div>
   ${held()?`<div class="warn"><b>사고 위치가 아직 확정되지 않았습니다.</b> ${role=='link'?'좌표가 고속도로에서 떨어져 있거나 정밀하지 않았던 위치입니다. 상황실에 추가 정보를 확인하세요.':'받은 좌표가 고속도로에서 떨어져 있거나 정밀하지 않습니다. 옆 도로가 아닌지 상황실에 확인하세요.'}</div>`:''}
   ${s.map(x=>`<div class="warn"><b>${x.s}</b>${x.x?' · '+x.x:''}</div>`).join('')}${b.length?`<div class="warn">${b.join('·')}에서 1km 안쪽입니다. 관할을 확인하세요.</div>`:''}${strip(r,k,a)}</section>
   <section class="card"><h2 style="margin:0">지도 · 로드뷰</h2>${mapRow(r,t,dir)}${mapOn?sit(r,t,dir):''}${cctv(r,k,dir)}</section>
@@ -597,7 +612,7 @@ function drawT(){$('chk').innerHTML=CK.map((x,i)=>`<label style="display:flex;ga
 $('chk').onchange=e=>{ch[e.target.dataset.i]=e.target.checked;store.set('ch',ch)};
 let mk7=null;$('mark').onclick=()=>{if(!G||G.cur==null)return;const s=Math.round(G.cur*5)/5;mk7={r:G.on.name,a:+G.cur.toFixed(2),s:+s.toFixed(1),acc:Math.round(G.acc)};$('askt').textContent=`방금 지난 표지 숫자가 ${mk7.s.toFixed(1)}입니까?`;$('ask').hidden=false;$('ask').scrollIntoView({block:'end'})};
 const ans=ok=>{log.push({...mk7,ok});store.set('log',log);$('ask').hidden=true;drawT()};$('ay').onclick=()=>ans(true);$('an').onclick=()=>ans(false);
-$('lcp').onclick=e=>copy('고속도로 이음 v0.9.17 시험 주행\n'+CK.map((x,i)=>`${ch[i]?'[O]':'[ ]'} ${x}`).join('\n')+'\n\n표지 대조\n'+(log.map(x=>`${x.r} 앱 ${x.a.toFixed(2)} / 표지 ${x.s.toFixed(1)} ${x.ok?'맞음':'다름'} (차이 ${Math.round((x.a-x.s)*1000)}m, GPS 오차 ${x.acc}m)`).join('\n')||'기록 없음'),e.target);
+$('lcp').onclick=e=>copy('고속도로 이음 v0.9.19 시험 주행\n'+CK.map((x,i)=>`${ch[i]?'[O]':'[ ]'} ${x}`).join('\n')+'\n\n표지 대조\n'+(log.map(x=>`${x.r} 앱 ${x.a.toFixed(2)} / 표지 ${x.s.toFixed(1)} ${x.ok?'맞음':'다름'} (차이 ${Math.round((x.a-x.s)*1000)}m, GPS 오차 ${x.acc}m)`).join('\n')||'기록 없음'),e.target);
 $('lcl').onclick=()=>{if(confirm('점검표와 표지 기록을 모두 지울까요?')){log=[];ch={};store.set('log',log);store.set('ch',ch);drawT()}};
 $('sim1').onclick=()=>simulate(false);$('sim2').onclick=()=>simulate(true);
 /* ---- 도움말 ---- */
