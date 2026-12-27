@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>고속도로 이음</title>
+<title>고속도로 │ 이음</title>
 <meta name="theme-color" content="#1b2a4a"><meta name="description" content="강원 고속도로 이정 위치 확인과 출동 안내 (보조 도구)">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="고속도로 이음">
@@ -11,20 +11,26 @@
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
 main{max-width:560px;margin:0 auto;padding:10px 16px calc(32px + env(safe-area-inset-bottom));display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px}h1{font-size:20px;margin:0}h1 small{font-size:13px;font-weight:500;color:var(--sub);margin-left:4px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}.bd{display:flex;align-items:center;gap:11px;min-width:0}.lg{flex:none;width:46px;height:46px;border-radius:13px;background:var(--sel);color:var(--ok);display:grid;place-items:center}h1{font-size:24px;line-height:1.25;letter-spacing:-.04em;font-weight:800;margin:0;white-space:nowrap}h1 small{display:block;font-size:12.5px;line-height:1.3;letter-spacing:0;font-weight:600;color:var(--sub)}h1 i{display:inline-block;width:1.5px;height:.85em;margin:0 9px;background:var(--sub);opacity:.45;vertical-align:-.06em}h1 em{font-style:normal;color:var(--ok)}
 h2{font-size:16px;margin:0 0 8px}p{margin:0}
 button,.btn{font:inherit;font-weight:700;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:8px 12px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
 :focus-visible{outline:3px solid #3d8bfd;outline-offset:2px}button:disabled{opacity:.5}
-header button{min-height:44px;font-size:14px}
+header button{min-height:44px;font-size:14px;gap:6px;border-radius:22px;padding:6px 14px;flex:none}
 .in{display:flex;gap:8px}.in input{flex:1;min-width:0;font:inherit;font-size:26px;font-weight:800;height:58px;border:2px solid var(--navy);border-radius:10px;background:var(--card);color:var(--ink);padding:0 14px}
 .in input::placeholder{color:var(--sub);font-weight:500;font-size:17px}
 .in input.long{font-size:18px}
 .msg{color:var(--sub);font-size:14px;margin-top:6px}.warn{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px}
 .list{display:grid;gap:8px}.cand{justify-content:space-between;text-align:left;width:100%;min-height:58px;gap:10px}.cand span{font-weight:500;color:var(--sub);text-align:right}
+:root{--r50:#1855ad;--r55:#7140ad;--r60:#895000;--r65:#006b72}:root[data-t=dark]{--r50:#85bbff;--r55:#cbaaff;--r60:#ffce78;--r65:#60e3e8}
+.road{display:inline-flex;align-items:center;gap:.4em;color:var(--rc);font-weight:800;white-space:nowrap;vertical-align:middle;line-height:1.35}.road i{background:var(--rc);color:var(--card);font-style:normal;font-size:.85em;line-height:1.6;min-width:2.1em;border-radius:.4em;text-align:center}
+.where .road{font-size:.92em;gap:.3em}@media(max-width:360px){.where{font-size:17px}.top{gap:9px}.sign{width:70px}.sign b{font-size:27px}.top button{padding:8px}}@media(max-width:340px){.card>.top{flex-wrap:wrap}.card>.top>#chg{width:100%}}
+.cand.rt{display:grid;grid-template-columns:8.6em minmax(0,1fr);justify-content:stretch}.cand.rt>span{text-align:left;color:var(--ink)}.cand.rt .k{display:block;font-weight:800;color:var(--ink)}
 .vd{border-radius:12px;padding:12px 14px;border:2px solid var(--line);background:var(--card);display:grid;gap:6px;font-size:15px}.vd b{font-size:19px;line-height:1.35}.vd.good{border-color:var(--sign);background:var(--sel)}.vd.mid{border-color:#b97400}
 .step{display:grid;gap:8px}.mv{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}.mv>b{font-size:15px}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tri .btn{padding:8px 4px}#out .two .btn{font-size:17px}.rows span:first-child::after{content:" :"}
 .way{display:grid;gap:2px;justify-content:stretch;text-align:left;width:100%;padding:10px 14px;font-weight:500;font-size:15px;line-height:1.45}.way b{font-size:18px;line-height:1.35}.way.on{border:3px solid var(--sign)}.way small{font-size:14px;color:var(--sub)}
 .turn{border-block:3px solid var(--sign);padding:12px 4px;text-align:center;display:grid;gap:2px;font-size:16px}.turn b{font-size:27px;line-height:1.25}
+.mvh{display:flex;justify-content:space-between;align-items:center;gap:8px}.qb{flex:none;width:44px;min-width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;font-size:20px;font-weight:800}.qh,.hb{font-size:15px;line-height:1.5}.qh{background:var(--bg);border-radius:12px;padding:10px 12px}.qh p,.hb p{margin:6px 0}.qh ul,.hb ul,.hb ol{margin:6px 0;padding-left:20px}.qh table,.hb table{width:100%;border-collapse:collapse;margin:8px 0}.qh th,.qh td,.hb th,.hb td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}.qh th,.hb th{font-size:14px}
+#help details{background:var(--bg);padding:2px 12px}#help>div{gap:8px}
 .tp{border:2px solid var(--sign);border-radius:12px;padding:12px 14px;display:grid;gap:8px;font-size:16px}.tp>b{font-size:18px}.tp .two .btn{min-height:48px;font-size:15px}
 .em{border:2px dashed #b97400;border-radius:12px;padding:0 14px;font-size:15px}.em summary{line-height:1.4;padding:10px 0;font-size:16px}.em>div{gap:8px}
 summary{justify-content:space-between;gap:10px}summary::after{content:"▾";flex:none;color:var(--sub)}details[open]>summary::after{content:"▴"}
@@ -54,7 +60,7 @@ footer{font-size:13px;color:var(--sub)}a{color:inherit}
 #big.old{opacity:.45}
 .grow{flex:1}.tag{background:#7a4b00;color:#fff;border-radius:8px;padding:6px 12px;font-weight:700;text-align:center}
 </style></head><body><main>
-<header><h1>고속도로 이음<small>v0.9.4 강원</small></h1><button id="theme" type="button">밝게/어둡게</button></header>
+<header><div class="bd"><span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4 4 20M15.5 4 20 20M12 4.5v2.5M12 11v2.5M12 17.5V20"/></svg></span><h1><small>강원 · v0.9.6</small>고속도로<i aria-hidden="true"></i><em>이음</em></h1></div><button id="theme" type="button"></button></header>
 <p class="warn" id="kko" hidden>대화방 안에서는 위치가 막힐 수 있습니다. <a id="ext" href="#">기본 브라우저로 열기</a></p>
 
 <div id="find" style="display:grid;gap:12px;grid-template-columns:minmax(0,1fr)">
@@ -68,6 +74,14 @@ footer{font-size:13px;color:var(--sub)}a{color:inherit}
 </div>
 <div id="out" hidden style="display:grid;gap:12px;grid-template-columns:minmax(0,1fr)"></div>
 
+<details id="help"><summary>도움말</summary><div>
+<details><summary>1. 3단계 사용법</summary><div class="hb" style="display:block"><ol><li><b>위치 입력</b> : 이정(예: 영동 강릉 114), 위경도, 지번 가운데 하나를 넣고 방향을 고릅니다.</li><li><b>① 요금소로 내비</b> : 카카오맵이 진입할 요금소까지 안내합니다. 사고 지점을 바로 목적지로 넣으면 옆 일반도로로 안내될 수 있습니다.</li><li><b>② 진입하면 출동 시작</b> : 현장까지 남은 거리와 방향이 맞는지 보여줍니다.</li></ol></div></details>
+<details><summary>2. 방법 A · B와 회차 지점</summary><div class="hb" style="display:block"><ul><li><b>방법 A</b> : 현장 앞쪽 요금소로 들어가 바로 현장으로 갑니다.</li><li><b>방법 B</b> : 현장을 지난 쪽 요금소로 들어가 반대로 달린 뒤 회차합니다.</li><li><b>요금소 통과 후 방향</b>을 꼭 확인하세요. 「진입 금지」가 나온 방향으로 가면 현장에서 멀어집니다.</li><li><b>회차 지점</b> : 현장에서 실제로 쓰는 중앙분리대 개구부입니다. 반대편 차량 통제와 개방을 확인한 뒤 회차하고, 안 되면 표시된 IC까지 갑니다.</li><li><b>비상연결로</b> : 「개방 확인 필요」는 참고용입니다. 개방이 확인되기 전에는 요금소로 가세요.</li></ul></div></details>
+<details><summary>3. 굽은 정도와 경사</summary><div class="hb" style="display:block"><div id="gd"></div></div></details>
+<details><summary>4. 부서 위치용 로드뷰</summary><div class="hb" style="display:block"><ul><li><b>500m · 200m · 100m 전</b> : 현장으로 달려오는 차로에서 본 길입니다. 갓길 폭, 굽은 길, 터널 출구를 미리 보세요.</li><li>찍은 날짜가 화면에 나옵니다. 지금의 공사나 통제 상황과 다를 수 있습니다.</li><li>반대편 차로가 보이면 화면의 화살표로 옮기세요.</li></ul></div></details>
+<details><summary>5. 출동 화면의 색과 음성</summary><div class="hb" style="display:block"><table><tr><th>색</th><th>뜻</th></tr><tr><td><b>초록</b></td><td>방향 일치, 현장 부근</td></tr><tr><td><b>갈색</b></td><td>회차 지점으로 이동 중, 다른 노선, 위치 부정확, 신호 끊김</td></tr><tr><td><b>빨강</b></td><td>반대 방향, 현장을 지나침, 위치 사용 불가</td></tr></table><p>현장과 회차 지점의 2km · 1km · 500m 전에 음성으로 알려줍니다. IC에서 회차할 때는 2km 전에 한 번 알려줍니다.</p><p>조작은 운전자가 아닌 선탑자가 하세요.</p></div></details>
+<details><summary>6. 안 될 때</summary><div class="hb" style="display:block"><ul><li><b>위치가 안 잡힘</b> : 휴대폰의 위치를 켜고, 브라우저에서 이 앱의 위치를 허용하세요. 단독형 파일은 위치가 막힐 수 있으니 웹앱으로 여세요.</li><li><b>터널에서 숫자가 멈춤</b> : 정상입니다. 터널을 나오면 다시 잡힙니다.</li><li><b>소리가 안 남</b> : 출동 화면의 「소리 켬」과 휴대폰의 미디어 음량, 무음 설정을 확인하세요.</li><li><b>인터넷이 끊김</b> : 이정 검색과 남은 거리는 됩니다. 카카오맵과 로드뷰는 인터넷이 있어야 합니다.</li><li><b>안내가 멈춤</b> : 화면이 꺼지거나 다른 앱으로 넘어가면 멈춥니다. 앱으로 돌아오면 이어집니다.</li></ul></div></details>
+</div></details>
 <details id="etc"><summary>점검 · 안내</summary><div>
 <details id="test"><summary>모의 주행 · 시험 주행 점검</summary><div>
 <p class="msg" style="margin:0">책상에서 출동 화면을 미리 볼 수 있습니다. 실제 위치를 쓰지 않습니다.</p>
@@ -82,7 +96,7 @@ footer{font-size:13px;color:var(--sub)}a{color:inherit}
 <li>위경도 판단은 도로 중심선과의 거리만 봅니다. 40m 이내면 가능성 높음, 150m 이내면 확인 필요로 나눕니다. 나란한 도로, 고가 위아래, 방향은 구분하지 못합니다.</li>
 <li>비상연결로는 위치 참고용입니다. 개방을 확인한 곳이 아닙니다.</li>
 <li>회차 지점은 현장에서 1km 이상 떨어진 곳만 안내합니다. 회차한 뒤 속도를 줄이고 부서할 거리가 필요하기 때문입니다. 물탱크차보다 큰 차량은 통과할 수 있는지 먼저 확인하세요.</li>
-<li>진입 방법의 거리는 고속도로 구간만 더한 값입니다. IC마다 양쪽 방향 진입이 되는지는 자료가 없으니 현장 표지를 확인하세요. 중앙분리대 비상회차로는 들어 있지 않습니다.</li>
+<li>진입 방법의 거리는 고속도로 구간만 더한 값입니다. IC마다 양쪽 방향 진입이 되는지는 자료가 없으니 현장 표지를 확인하세요.</li>
 <li>로드뷰는 과거에 찍은 사진이라 공사나 통제 상황이 다를 수 있습니다. 이정은 0.1km 단위라 실제 지점과 조금 다를 수 있습니다.</li>
 <li>굽은 정도와 「오르막 정상 너머」는 도로 자료로 계산한 추정입니다. 현장에서 직접 확인하세요.</li>
 <li>경사는 자료가 없거나 실제 지형과 맞지 않는 곳을 뺐습니다. 영동선 103.1~125.5, 중앙선 291.0~313.2, 동해선 0~17.8과 50.0~72.0, 서울양양선 76.5~91.7 등입니다.</li>
@@ -93,7 +107,7 @@ footer{font-size:13px;color:var(--sub)}a{color:inherit}
 <li>현재 위치와 붙여 넣은 내용은 이 휴대폰 안에서만 계산하고 저장하거나 보내지 않습니다. 지도 버튼을 누르면 좌표, 입력한 지번, IC·요금소 정보가 카카오맵으로 전달됩니다.</li>
 <li>화면이 꺼지거나 다른 앱으로 넘어가면 안내가 멈춥니다.</li></ul></div></details>
 </div></details>
-<footer>자료: 한국도로공사 도로중심선 이정 좌표(2025), 노선별 노드 이정(2026.7.30.), 비상연결로(2026.11.), 종단선형(2026.7.30.), 휴게소·졸음쉼터 표준데이터 · 터널·교량 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>(ODbL) · 행정구역 통계청 SGIS, <a href="https://github.com/vuski/admdongkor">vuski/admdongkor</a>(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, 가공)<br>제작 MRchoice</footer>
+<footer>자료: 한국도로공사 도로중심선 이정 좌표(2025), 노선별 노드 이정(2026.7.30.), 비상연결로(2026.11.), 종단선형(2026.7.30.), 휴게소·졸음쉼터 표준데이터 · 터널·교량 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>(ODbL) · 행정구역 통계청 SGIS, <a href="https://github.com/vuski/admdongkor">vuski/admdongkor</a>(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, 가공)<br>제작 MRchoice · <a target="_blank" rel="noopener" href="https://ieum.admirablehazelnut1.chatgpt.site/" style="display:inline-block;padding:10px 0">소방 이음 열기</a></footer>
 </main>
 
 <div id="drive" hidden role="dialog" aria-label="출동 화면"><div>
@@ -145,6 +159,8 @@ function query(raw){ // 노선·방향·숫자를 한 번에 넣은 경우
   for(const x of r?[r]:R)for(const[c,v]of[[x.up,1],[x.dn,-1]]){const m=s.match(new RegExp('^'+c+'\\s*(방향|방면|행)?\\s*(?=\\d)'));if(m&&d==null){d=v;r=r||x;s=s.slice(m[0].length)}}
   return{r,d,v:parse(s)}}
 // 진입·통과 시설
+// 노선 표시: 번호 + 노선 색. 색만으로 구분하지 않도록 번호를 늘 함께 쓴다
+const bg=r=>`<strong class="road" style="--rc:var(--r${r.n})"><i>${r.n}</i>${r.name}</strong>`;
 const isIC=n=>n[0].endsWith('IC');
 function upstream(r,k,d){return r.nodes.filter(n=>(k-n[1])*d>=0).sort((a,b)=>Math.abs(k-a[1])-Math.abs(k-b[1]))}
 function downstream(r,k,d){return r.nodes.filter(n=>(n[1]-k)*d>0).sort((a,b)=>Math.abs(k-a[1])-Math.abs(k-b[1]))}
@@ -205,12 +221,18 @@ function grade(r,t,d){const g=[];for(let j=1;j<=5;j++){const v=slope(r,d>0?t-j:t
   const h=[0];g.forEach(v=>h.push(h[h.length-1]-v)); // 현장에서 뒤로 100m마다의 높이(m)
   let top=0,at=0;for(let j=1;j<5;j++){const y=h[j]-h[5]*j/5;if(y>top){top=y;at=j}}
   return{m:g.reduce((a,b)=>a+b)/5,hid:top>2.2?at:0}}
+// 도움말과 「?」가 함께 쓰는 기준표. 숫자는 ahead()의 판정과 같아야 한다
+const GUIDE=`<p>현장 바로 앞 500m를 <b>달려오는 방향</b>으로 본 값입니다.</p>
+<table><tr><th>굽은 정도</th><th>곡선 반경</th></tr><tr><td>직선에 가까움</td><td>2,500m 이상</td></tr><tr><td>완만하게 굽은 길</td><td>1,000~2,500m</td></tr><tr><td><b>굽은 길</b> ⚠</td><td>1,000m 미만 : 뒤차가 늦게 봄</td></tr></table>
+<table><tr><th>경사</th><th>100m를 가는 동안 높이 차</th></tr><tr><td>평지에 가까움</td><td>0.5m 미만</td></tr><tr><td>완만한 1~2%</td><td>약 1~2m</td></tr><tr><td><b>3~4%</b> ⚠</td><td>약 3~4m</td></tr><tr><td><b>급한 5% 이상</b> ⚠</td><td>약 5m 이상</td></tr></table>
+<ul><li><b>오르막 ⚠</b> : 새는 연료가 뒤에 세운 소방차 쪽으로 흐를 수 있습니다.</li><li><b>내리막 ⚠</b> : 뒤차 제동거리가 길어집니다.</li><li><b>오르막 정상 너머 · 터널 출구 ⚠</b> : 뒤차가 현장을 늦게 발견합니다.</li></ul>
+<p>자료로 계산한 추정입니다. 부서 위치와 거리는 소속 기준과 현장 판단을 따르세요.</p>`;
 function ahead(r,t,d){const b=bend(r,t,d),k=t/10,g=grade(r,t,d),p=Math.round(Math.abs(g?g.m:0)),L=[],W=[];
   const c=b.R<1000?`<b>${b.side}으로 굽은 길</b>`:b.R<2500?`${b.side}으로 완만하게 굽은 길`:'직선에 가까움';
-  const s=!g?'경사 자료 없음':p<1?'평지에 가까움':g.m>0?`오르막 ${p}%`:p>=3?`<b>내리막 ${p}%</b>`:`내리막 ${p}%`;
+  const z=g&&`${p>=5?'급한 ':p<3?'완만한 ':''}${g.m>0?'오르막':'내리막'} ${p}%`,s=!g?'경사 자료 없음':p<1?'평지에 가까움':p>=3?`<b>${z}</b>`:z;
   if(b.R<1000)W.push('굽은 길에 가려 뒤차가 늦게 볼 수 있음');
   if(g&&g.hid)W.push(`<b>오르막 정상 너머</b> (정상 약 ${g.hid}00m 전) · 뒤차가 늦게 발견`);
-  if(g&&g.m<0&&p>=3)W.push('내리막 · 뒤차 제동거리와 연료 흐름 주의');
+  if(g&&p>=3)W.push(g.m>0?'새는 연료가 <b>뒤에 세운 소방차 쪽으로</b> 흐를 수 있음':'내리막이라 뒤차 제동거리가 길어짐 · 새는 연료는 현장 앞쪽으로 흐를 수 있음');
   const x=r.st.find(s=>s[4]&&(!s[3]||s[3]==d)&&(k-(d>0?s[2]:s[1]))*d>0&&(k-(d>0?s[2]:s[1]))*d<=.5);
   if(x)W.push(`<b>${x[0]} 출구</b> 약 ${Math.max(50,Math.round((k-(d>0?x[2]:x[1]))*d*20)*50)}m 뒤 (추정) · 뒤차가 늦게 발견`);
   return`<div class="${W.length?'warn':'msg'}" style="margin:0">현장 전 500m : ${c} · ${s}${W.map(x=>'<br>⚠ '+x).join('')}</div>`}
@@ -224,7 +246,7 @@ function mapBox(r,t,d){
   const at=n=>{const q=t-d*n;return q>=r.lo&&q<=end(r)?q:null};
   let h=d?`<div class="two">${ln(kk.map(r,t,d,held()),'카카오맵','btn p')}${ln(rvl(r,t,d),'로드뷰','btn p')}</div>`:ln(kk.map(r,t,d,held()),'카카오맵','btn p');
   if(d){const L=[[5,'500m'],[2,'200m'],[1,'100m']].filter(x=>at(x[0])!=null);
-    if(L.length)h+=`<div class="mv"><b>부서 위치 판단 : 현장 전 로드뷰</b>${ahead(r,t,d)}<div class="tri">${L.map(x=>ln(rvl(r,at(x[0]),d),x[1]+' 전')).join('')}</div></div>`}
+    if(L.length)h+=`<div class="mv"><div class="mvh"><b>부서 위치 판단 : 현장 전 로드뷰</b><button type="button" class="qb" aria-label="굽은 정도와 경사 기준 보기" aria-expanded="false">?</button></div>${ahead(r,t,d)}<div class="qh" hidden>${GUIDE}</div><div class="tri">${L.map(x=>ln(rvl(r,at(x[0]),d),x[1]+' 전')).join('')}</div></div>`}
   else h+=`<div class="mv"><b>방향별 로드뷰</b><div class="two">${[1,-1].map(v=>ln(rvl(r,t,v),dn(r,v))).join('')}</div></div>`;
   return h}
 const pin=(n,a)=>'https://map.kakao.com/link/map/'+encodeURIComponent(n)+','+xy(a).join(',');
@@ -248,7 +270,7 @@ function run(){
     if(!f.length&&/(kko\.to|naver\.me|goo\.gl)/i.test(raw))m='짧은 지도 링크에는 좌표가 들어 있지 않습니다. 위도와 경도 숫자를 넣어 주세요.';
     else if(!f.length&&ADR.test(raw)&&!/고속도로\s*\d/.test(raw)){m='';$('s0').hidden=false;$('s0').className='vd mid';$('s0').innerHTML=`<b>지번만으로는 고속도로인지 정할 수 없습니다</b><span>고속도로 땅은 길어서 지번 위치와 사고 지점이 다를 수 있습니다. 위경도를 함께 붙여 넣거나, 상황실에 이정과 방향을 확인하세요.</span><a class="btn" target="_blank" rel="noopener" href="${kk.find(raw.trim().slice(0,80))}">카카오맵에서 지번 보기</a>`}
     $('h1').textContent='어느 시설입니까?';
-    c=f.slice(0,8).map(o=>[`${o.n}`,`${o.r.name}${o.d?' '+dn(o.r,o.d):''} ${o.c?'약 ':''}${o.k.toFixed(1)}`,()=>{t=Math.round(o.k*10);$('q').value=f1(t);sel=o.r;note=`${o.n} 부근`;dir=null;show(t);$('msg').textContent=`${o.n}에서 가장 가까운 이정입니다. 방향을 고르세요.`}]);
+    c=f.slice(0,8).map(o=>[`${o.n}`,`${bg(o.r)}${o.d?' '+dn(o.r,o.d):''} ${o.c?'약 ':''}${o.k.toFixed(1)}`,()=>{t=Math.round(o.k*10);$('q').value=f1(t);sel=o.r;note=`${o.n} 부근`;dir=null;show(t);$('msg').textContent=`${o.n}에서 가장 가까운 이정입니다. 방향을 고르세요.`}]);
   }else if(t!=null){const l=R.filter(r=>inG(r,t)&&(!Q.r||r==Q.r));
     m=l.length?(Math.abs(v*10-t)>1e-6?`${f1(t)}km로 맞춰 찾았습니다. `:'')+(l.length>1?`같은 숫자가 ${l.length}개 노선에 있습니다. 노선을 꼭 확인하세요.`:Q.r?`${l[0].name}으로 찾았습니다. 방향을 고르세요.`:'노선이 맞는지 확인하고 누르세요.'):`${f1(t)}km는 수록된 강원 구간에 없습니다. 숫자와 노선을 다시 확인하세요.`;
     c=null;note='';if(Q.r&&l.length){sel=l[0];if(Q.d!=null)dir=Q.d}}
@@ -277,23 +299,23 @@ function verdict(){
   if(X.n<4)L.push('좌표의 소수점이 짧아 100m 이상 다를 수 있습니다. 소수점 넷째 자리까지 받으세요.');
   s.hidden=false;s.className='vd '+k;s.innerHTML=`<b>${h}</b>`+L.map(x=>`<span>${x}</span>`).join('')+`<span style="color:var(--sub);font-size:14px">받은 좌표 ${X.la.toFixed(5)}, ${X.lo.toFixed(5)}${X.ad?'<br>'+esc(X.ad):''}</span>`;
   $('gen').hidden=false;$('gen').textContent=c.length?'고속도로가 아님 · 받은 좌표로 내비':'받은 좌표로 내비';$('gen').href='https://map.kakao.com/link/to/'+encodeURIComponent('받은 좌표')+`,${X.la.toFixed(6)},${X.lo.toFixed(6)}`}
-function cand(c){$('s1').hidden=!c.length;$('gw').hidden=true;$('s2').hidden=true;$('cands').replaceChildren(...c.map(([a,b,f,on])=>mk(a+`<span>${b}</span>`,'cand'+(on?' on':''),f)));out()}
+function cand(c){$('s1').hidden=!c.length;$('gw').hidden=true;$('s2').hidden=true;$('cands').replaceChildren(...c.map(([a,b,f,on])=>mk(a+`<span>${b}</span>`,'cand'+(/^(<b>)?<strong/.test(a)?' rt':'')+(on?' on':''),f)));out()}
 function mk(h,c,f){const b=document.createElement('button');b.type='button';b.className=c;b.innerHTML=h;b.onclick=f;return b}
 function show(){
-  if(co){verdict();$('h1').textContent=co.c.length>1?'어느 노선입니까?':'고속도로 위치';cand(co.c.map(x=>[`${x.r.name} ${f1(x.t)}`,`${area(x.r,x.t)}<br>중심선에서 ${mt(x.d)}`,()=>{sel=x.r;t=x.t;dir=null;role=x.d>NEAR||co.n<4?'near':'';show();$('s2').scrollIntoView({block:'nearest'})},x.r==sel]));dirs();return out()}
+  if(co){verdict();$('h1').textContent=co.c.length>1?'어느 노선입니까?':'고속도로 위치';cand(co.c.map(x=>[`<b>${bg(x.r)}<b class="k">${f1(x.t)}</b></b>`,`${area(x.r,x.t)}<br>중심선에서 ${mt(x.d)}`,()=>{sel=x.r;t=x.t;dir=null;role=x.d>NEAR||co.n<4?'near':'';show();$('s2').scrollIntoView({block:'nearest'})},x.r==sel]));dirs();return out()}
   $('h1').textContent='어느 노선입니까?';const l=t==null?[]:R.filter(r=>inG(r,t));
-  cand(l.map(r=>[r.name,area(r,t),()=>{sel=r;dir=null;role='';show();$('s2').scrollIntoView({block:'nearest'})},r==sel]));
+  cand(l.map(r=>[bg(r),area(r,t),()=>{sel=r;dir=null;role='';show();$('s2').scrollIntoView({block:'nearest'})},r==sel]));
   if(t!=null&&t<=569){$('s1').hidden=false;$('gw').hidden=false;$('gw').textContent=t>=403?'광주원주선일 수도 있습니다. 동양평IC 40.3, 서원주IC 48.7, 신평JC 52.8, 원주JC 56.9 사이를 확인하세요. 이 노선은 좌표 자료가 없습니다.':'광주원주선이면 이 도구로 찾을 수 없습니다. 좌표 자료가 없습니다.'}
   dirs();out()}
 function dirs(){$('s2').hidden=!sel;if(sel)$('dirs').replaceChildren(...[[1,''],[-1,''],[0,'w']].map(([d,c])=>mk(d?dn(sel,d):'모름',c,()=>{dir=d;show();scrollTo(0,0)})))}
 function out(){
-  const ok=sel&&dir!=null&&t!=null;$('find').hidden=ok;$('find').style.display=ok?'none':'grid';$('out').hidden=!ok;$('out').style.display=ok?'grid':'none';$('etc').hidden=document.querySelector('footer').hidden=ok;if(!ok)return;
+  const ok=sel&&dir!=null&&t!=null;$('find').hidden=ok;$('find').style.display=ok?'none':'grid';$('out').hidden=!ok;$('out').style.display=ok?'grid':'none';$('etc').hidden=$('help').hidden=document.querySelector('footer').hidden=ok;if(!ok)return;
   const r=sel,k=t/10,[A,B]=f1(t).split('.'),b=near(r,t),s=struct(r,k,dir),a=dir?access(r,k,dir):null;
   let ic;
   if(!a){const u=access(r,k,1).in,w=access(r,k,-1).in;ic=`<div class="warn">방향을 알아야 진입 IC를 정할 수 있습니다. 상황실에 방향을 확인하세요.</div><div class="rows"><div><span>${dn(r,1)}이면</span><span>${u?`${tga(u[0]).replace(u[0]+'<',tgn(u[0])+'<')} → ${dn(r,1)}`:'IC 자료 없음'}</span></div><div><span>${dn(r,-1)}이면</span><span>${w?`${tga(w[0]).replace(w[0]+'<',tgn(w[0])+'<')} → ${dn(r,-1)}`:'IC 자료 없음'}</span></div></div>`}
   else ic=wayBox(r,k,dir);
   const rw=a&&a.alt?`<div class="rows"><div><span>그 앞 IC</span><span>${tga(a.alt[0],` · ${km(D(a.alt,k))}`)}</span></div></div>`:'';
-  $('out').innerHTML=`<section class="card"><div class="top"><div class="sign" aria-hidden="true"><b>${A}</b><i>.${B}</i></div><div class="where">${r.name}<br>${dn(r,dir)}<small>${area(r,t)}${note?' · '+note:''}${co?`<br>받은 좌표 기준 · 중심선에서 ${mt((co.c.find(x=>x.r==r)||co.b).d)}`:''}</small></div><button type="button" id="chg">바꾸기</button></div>
+  $('out').innerHTML=`<section class="card"><div class="top"><div class="sign" aria-hidden="true"><b>${A}</b><i>.${B}</i></div><div class="where">${bg(r)}<br>${dn(r,dir)}<small>${area(r,t)}${note?' · '+note:''}${co?`<br>받은 좌표 기준 · 중심선에서 ${mt((co.c.find(x=>x.r==r)||co.b).d)}`:''}</small></div><button type="button" id="chg">바꾸기</button></div>
   ${held()?`<div class="warn"><b>사고 위치가 아직 확정되지 않았습니다.</b> ${role=='link'?'보낸 쪽에서 위치를 확정하지 않은 링크입니다. 상황실에 추가 정보를 확인하세요.':'받은 좌표가 고속도로에서 떨어져 있거나 정밀하지 않습니다. 옆 도로가 아닌지 상황실에 확인하세요.'}</div>`:''}
   ${s.map(x=>`<div class="warn"><b>${x.s}</b>${x.x?' · '+x.x:''}</div>`).join('')}${b.length?`<div class="warn">${b.join('·')}에서 1km 안쪽입니다. 관할을 확인하세요.</div>`:''}
   ${ic}<div class="step"><button type="button" class="go full" id="go">${a&&a.in?'② 진입하면 ':''}출동 시작</button><p class="msg" style="margin:0">사고 지점을 내비 목적지로 넣으면 옆 일반도로로 안내될 수 있습니다.</p></div>${emBox(r,k,dir)}${rw}</section>
@@ -371,7 +393,7 @@ function paint(){
   else if(j.s=='here'){c='good';h='현장 부근<small>표지와 주변을 직접 확인하세요.</small>';big=`<small>사고 지점 이정</small><b>${G.k.toFixed(1)}</b>`;once('here','현장 부근입니다.')}
   else{c=G.d?'good':'mid';h=G.d?`방향 일치<small>${dn(r,G.d)}으로 가고 있습니다.</small>`:`사고 방향 미확인<small>현재 ${dn(r,G.td)}으로 가고 있습니다.</small>`;big=B('현장까지',j.dist);G.fired.w1=G.fired['w-1']=0;
     for(const[x,w]of[[.5,'오백 미터'],[1,'일 킬로미터'],[2,'이 킬로미터']])if(j.dist<=x){if(j.dist>x-.4&&!G.fired[x])say('현장까지 '+w);for(const y of[.5,1,2])if(y>=x)G.fired[y]=1;break}}
-  if(G.cur!=null&&G.on&&j.s!='lost'&&j.s!='weak')rows.push(['현재 이정',`${G.on.name} ${G.cur.toFixed(1)}`]);
+  if(G.cur!=null&&G.on&&j.s!='lost'&&j.s!='weak')rows.push(['현재 이정',`${bg(G.on)} ${G.cur.toFixed(1)}`]);
   if(!['off','turn','past','wait','lost','weak'].includes(j.s)&&G.on)G.tT=null;
   if(j.s=='ok'){const c=downstream(r,G.cur,G.td).filter(isIC)[0],n=turns(r,G.k,G.td,G.k)[0];if(c&&D(c,G.cur)<j.dist)rows.push(['다음 IC',`${c[0]} · ${km(D(c,G.cur))}`]);if(n)rows.push(['현장을 지나치면',n[0]+(n[2]?' 회차':'')])}
   if((j.s=='wrong'||j.s=='past')&&j.turn)rows.push([j.turn[2]?'회차 지점':'돌릴 수 있는 IC',`${j.turn[0]} · ${km(D(j.turn,G.cur))}`]);
@@ -379,7 +401,7 @@ function paint(){
   if(['ok','wrong','still','turn'].includes(j.s))G.lastBig=big;$('big').innerHTML=big;$('big').className=j.s=='lost'||j.s=='weak'?'old':'';
   $('dr').innerHTML=rows.map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('');$('mark').disabled=!(G.on&&G.cur!=null&&j.s!='lost');G.state=j.s}
 async function wake(){try{wl=await navigator.wakeLock.request('screen')}catch(e){}}
-function open_(){$('dt').innerHTML=`${G.r.name} ${dn(G.r,G.d)} ${G.k.toFixed(1)}<small>${area(G.r,Math.round(G.k*10))}</small>`;$('hold').hidden=!G.q;$('dm').href=kk.map(G.r,Math.round(G.k*10),G.d,G.q);$('dv').href=G.d?rvl(G.r,Math.round(G.k*10),G.d):kk.rv(pt(G.r,Math.round(G.k*10)));$('ask').hidden=true;$('drive').hidden=false;document.body.style.overflow='hidden';sbtn();$('dx').focus();wake();paint();timer=setInterval(paint,1000)}
+function open_(){$('dt').innerHTML=`${bg(G.r)} ${dn(G.r,G.d)} ${G.k.toFixed(1)}<small>${area(G.r,Math.round(G.k*10))}</small>`;$('hold').hidden=!G.q;$('dm').href=kk.map(G.r,Math.round(G.k*10),G.d,G.q);$('dv').href=G.d?rvl(G.r,Math.round(G.k*10),G.d):kk.rv(pt(G.r,Math.round(G.k*10)));$('ask').hidden=true;$('drive').hidden=false;document.body.style.overflow='hidden';sbtn();$('dx').focus();wake();paint();timer=setInterval(paint,1000)}
 function start(){stop();G=fresh();$('simtag').hidden=true;$('tb').hidden=false;
   if(!navigator.geolocation||!isSecureContext)G.err='현재 위치를 쓸 수 없습니다<small>https 주소로 연 앱에서만 됩니다. 모의 주행으로 화면을 볼 수 있습니다.</small>';
   else watch=navigator.geolocation.watchPosition(p=>{if(!G)return;G.err=null;feed(G,p.coords.latitude,p.coords.longitude,p.coords.accuracy,Date.now());paint()},e=>{if(!G)return;if(e.code==1){G.err='위치 사용이 꺼져 있습니다<small>브라우저 설정에서 이 사이트의 위치를 허용한 뒤 다시 여세요.</small>';paint()}},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
@@ -405,16 +427,19 @@ function drawT(){$('chk').innerHTML=CK.map((x,i)=>`<label style="display:flex;ga
 $('chk').onchange=e=>{ch[e.target.dataset.i]=e.target.checked;store.set('ch',ch)};
 let mk7=null;$('mark').onclick=()=>{if(!G||G.cur==null)return;const s=Math.round(G.cur*5)/5;mk7={r:G.on.name,a:+G.cur.toFixed(2),s:+s.toFixed(1),acc:Math.round(G.acc)};$('askt').textContent=`방금 지난 표지 숫자가 ${mk7.s.toFixed(1)}입니까?`;$('ask').hidden=false;$('ask').scrollIntoView({block:'end'})};
 const ans=ok=>{log.push({...mk7,ok});store.set('log',log);$('ask').hidden=true;drawT()};$('ay').onclick=()=>ans(true);$('an').onclick=()=>ans(false);
-$('lcp').onclick=e=>copy('고속도로 이음 v0.9.4 시험 주행\n'+CK.map((x,i)=>`${ch[i]?'[O]':'[ ]'} ${x}`).join('\n')+'\n\n표지 대조\n'+(log.map(x=>`${x.r} 앱 ${x.a.toFixed(2)} / 표지 ${x.s.toFixed(1)} ${x.ok?'맞음':'다름'} (차이 ${Math.round((x.a-x.s)*1000)}m, GPS 오차 ${x.acc}m)`).join('\n')||'기록 없음'),e.target);
+$('lcp').onclick=e=>copy('고속도로 이음 v0.9.6 시험 주행\n'+CK.map((x,i)=>`${ch[i]?'[O]':'[ ]'} ${x}`).join('\n')+'\n\n표지 대조\n'+(log.map(x=>`${x.r} 앱 ${x.a.toFixed(2)} / 표지 ${x.s.toFixed(1)} ${x.ok?'맞음':'다름'} (차이 ${Math.round((x.a-x.s)*1000)}m, GPS 오차 ${x.acc}m)`).join('\n')||'기록 없음'),e.target);
 $('lcl').onclick=()=>{if(confirm('점검표와 표지 기록을 모두 지울까요?')){log=[];ch={};store.set('log',log);store.set('ch',ch);drawT()}};
 $('sim1').onclick=()=>simulate(false);$('sim2').onclick=()=>simulate(true);
+/* ---- 도움말 ---- */
+$('gd').innerHTML=GUIDE;
+$('out').addEventListener('click',e=>{const b=e.target.closest('.qb');if(!b)return;const h=b.closest('.mv').querySelector('.qh');h.hidden=!h.hidden;b.setAttribute('aria-expanded',!h.hidden)});
 /* ---- 시작 ---- */
-function theme(v){document.documentElement.dataset.t=v}theme(store.get('t',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+function theme(v){document.documentElement.dataset.t=v;const d=v=='dark',i=$('theme');i.innerHTML=`<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>':'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>'}</svg>${d?'주간':'야간'}`;i.setAttribute('aria-label',d?'주간 화면으로 전환':'야간 화면으로 전환')}theme(store.get('t',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 $('theme').onclick=()=>{const v=document.documentElement.dataset.t=='dark'?'light':'dark';theme(v);store.set('t',v)};
 $('q').oninput=run;$('q').onpaste=e=>{const x=e.clipboardData&&e.clipboardData.getData('text');if(x&&/[\r\n]/.test(x)){e.preventDefault();$('q').value=x.replace(/\s+/g,' ').trim();run()}};$('q').onkeydown=e=>{if(e.key=='Enter')$('q').blur()};$('clr').onclick=()=>{$('q').value='';run();$('q').focus()};
-$('tpl').innerHTML=TP.map(x=>{const r=R.find(r=>r.n==x.n);return`<div class="tp"><b>${x.nm} : ${r.name} 약 ${x.k.toFixed(1)}k</b><span>${dn(r,x.d)}으로 가다가 ${dn(r,-x.d)}으로 회차 · ${x.mk} · ${x.v}</span>${tpl(r,x)}</div>`}).join('');
-$('eml').innerHTML=R.map(r=>[r,r.em.filter(e=>inG(r,Math.round(e[0]*10)))]).filter(x=>x[1].length).map(([r,l])=>`<div><b>${r.name} ${l.length}곳</b>${l.map(e=>`<div style="padding:6px 0;border-top:1px solid var(--line)">${eml(r,e)}${e[0].toFixed(1)}k</a> ${emd(r,e)} · ${area(r,Math.round(e[0]*10))} · ${esc(e[2])}${e[3]?`<br><span style="color:var(--warn)">${e[3]}</span>`:''}</div>`).join('')}</div>`).join('');
-$('range').innerHTML=R.map(r=>`<li>${r.name}: ${f1(r.gs)}~${f1(end(r))}km (숫자가 커지는 쪽이 ${r.up}방향)</li>`).join('');
+$('tpl').innerHTML=TP.map(x=>{const r=R.find(r=>r.n==x.n);return`<div class="tp"><b>${x.nm} : ${bg(r)} 약 ${x.k.toFixed(1)}k</b><span>${dn(r,x.d)}으로 가다가 ${dn(r,-x.d)}으로 회차 · ${x.mk} · ${x.v}</span>${tpl(r,x)}</div>`}).join('');
+$('eml').innerHTML=R.map(r=>[r,r.em.filter(e=>inG(r,Math.round(e[0]*10)))]).filter(x=>x[1].length).map(([r,l])=>`<div><b>${bg(r)} ${l.length}곳</b>${l.map(e=>`<div style="padding:6px 0;border-top:1px solid var(--line)">${eml(r,e)}${e[0].toFixed(1)}k</a> ${emd(r,e)} · ${area(r,Math.round(e[0]*10))} · ${esc(e[2])}${e[3]?`<br><span style="color:var(--warn)">${e[3]}</span>`:''}</div>`).join('')}</div>`).join('');
+$('range').innerHTML=R.map(r=>`<li>${bg(r)} : ${f1(r.gs)}~${f1(end(r))}km (숫자가 커지는 쪽이 ${r.up}방향)</li>`).join('');
 function fromLink(){const m=location.hash.match(/^#go=(\d+)_(\d{1,3}\.\d)_(up|dn|na)(_q)?$/);if(!m)return false;const r=R.find(x=>x.n==m[1]),k=Math.round(m[2]*10);if(!r||!inG(r,k)){run();$('msg').textContent='링크의 위치를 찾을 수 없습니다. 이정을 직접 넣어 주세요.';return true}
   stop();co=null;$('s0').hidden=$('gen').hidden=true;$('q').className='';sel=r;t=k;dir={up:1,dn:-1,na:0}[m[3]];role=m[4]?'link':'';note='';$('q').value=f1(k);show();scrollTo(0,0);return true}
 if(/KAKAOTALK/i.test(navigator.userAgent)){$('kko').hidden=false;$('ext').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}
